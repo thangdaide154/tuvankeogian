@@ -6,9 +6,10 @@
  * ===================================================================
  */
 
-var TARGET_SHEET_NAME = "tuvan_keogian";
-var TELEGRAM_BOT_TOKEN = ""; // Điền nếu muốn Apps Script gửi dự phòng
-var TELEGRAM_CHAT_ID = "";   // Điền Chat ID nhóm Telegram
+var SPREADSHEET_ID = "18jrRLYGmE1sjCf634iYyrXo8EUnX0H4eNHaIqzUd6hg";
+var TARGET_SHEET_NAME = "Thangnq-lc01";
+var TELEGRAM_BOT_TOKEN = ""; // Để trống vì index.html đã bắn Telegram trực tiếp 0.1s
+var TELEGRAM_CHAT_ID = "";
 
 function doPost(e) {
   return processOrder(e);
@@ -23,7 +24,9 @@ function processOrder(e) {
   lock.tryLock(15000);
 
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = SPREADSHEET_ID
+      ? SpreadsheetApp.openById(SPREADSHEET_ID)
+      : SpreadsheetApp.getActiveSpreadsheet();
     var sheet = ss.getSheetByName(TARGET_SHEET_NAME);
     if (!sheet) {
       sheet = ss.insertSheet(TARGET_SHEET_NAME);

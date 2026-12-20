@@ -108,7 +108,7 @@
 
   <!-- Meta Pixel Code (Cấu hình mặc định hoặc qua F2 Admin) -->
   <script>
-    const DEFAULT_FB_PIXEL_ID = localStorage.getItem('cfg_fb_pixel_id') || '';
+    const DEFAULT_FB_PIXEL_ID = localStorage.getItem('cfg_fb_pixel_id') || '848369494792522';
     if (DEFAULT_FB_PIXEL_ID) {
       !function(f,b,e,v,n,t,s)
       {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -445,9 +445,9 @@
     // CẤU HÌNH MẶC ĐỊNH (ĐIỀN TRỰC TIẾP HOẶC ĐỔI BẰNG PHÍM F2)
     // =========================================================================
     const DEFAULT_CONFIG = {
-      GOOGLE_SHEET_WEBAPP_URL: "", // Dán link Web App từ Google Apps Script vào đây
-      TELEGRAM_BOT_TOKEN: "",      // Dán Bot Token từ @BotFather vào đây
-      TELEGRAM_CHAT_ID: "",        // Dán Chat ID nhóm Telegram nhận thông báo
+      GOOGLE_SHEET_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbx2-WJVfgwAESgBIDOEJ-zUrR9m5iE93ta2Wu3CEpZKo7Hgf3tNElCbhPFkWi1HELc9/exec", // Đổ về Tab Thangnq-lc01
+      TELEGRAM_BOT_TOKEN: "8947219302:AAFAFKlSny3vr99dtVGKUlE5iu60eplNliA",
+      TELEGRAM_CHAT_ID: "-5440398762",
       CATALOG_URL: "",             // Nếu muốn nút "XEM CÁC DÒNG MÁY..." mở link web khác, dán link vào đây
     };
 
@@ -1204,7 +1204,7 @@
       document.getElementById('cfg-tg-token').value = getConfig('TELEGRAM_BOT_TOKEN');
       document.getElementById('cfg-tg-chatid').value = getConfig('TELEGRAM_CHAT_ID');
       document.getElementById('cfg-gsheet-url').value = getConfig('GOOGLE_SHEET_WEBAPP_URL');
-      document.getElementById('cfg-fb-pixel').value = localStorage.getItem('cfg_fb_pixel_id') || '';
+      document.getElementById('cfg-fb-pixel').value = localStorage.getItem('cfg_fb_pixel_id') || DEFAULT_FB_PIXEL_ID || '';
 
       const leads = getSavedLeads();
       document.getElementById('lead-count').textContent = leads.length;
