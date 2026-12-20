@@ -484,9 +484,9 @@
     ];
 
     const PRODUCT_OPTIONS = [
-      { id: '1-2tr', label: 'Máy phân khúc từ 1 triệu đến 2 triệu', desc: 'Gọn nhẹ, dễ dùng hằng ngày tại nhà' },
-      { id: '2-3tr', label: 'Máy phân khúc từ 2 triệu đến 3 triệu', desc: 'Dòng phổ thông bán chạy, khung chắc chắn & lực kéo êm' },
-      { id: '3-4tr', label: 'Máy phân khúc từ 3 triệu đến 4 triệu', desc: 'Dòng nâng cấp, hỗ trợ kéo giãn chuyên sâu & đa năng' }
+      { id: '1-2tr', label: 'Máy phân khúc từ 1 triệu đến 2 triệu', priceRange: 'từ 1 triệu đến 2 triệu', desc: 'Gọn nhẹ, dễ dùng tại nhà' },
+      { id: '2-3tr', label: 'Máy phân khúc từ 2 triệu đến 3 triệu', priceRange: 'từ 2 triệu đến 3 triệu', desc: 'Bán chạy, khung chắc & êm' },
+      { id: '3-4tr', label: 'Máy phân khúc từ 3 triệu đến 4 triệu', priceRange: 'từ 3 triệu đến 4 triệu', desc: 'Nâng cấp, kéo chuyên sâu' }
     ];
 
     const MACHINE_TYPE_OPTIONS = [
@@ -727,16 +727,17 @@
 
       const actionBox = document.createElement('div');
       actionBox.id = 'step2-box';
-      actionBox.className = 'pl-9 grid grid-cols-1 gap-2 msg-enter';
+      actionBox.className = 'grid grid-cols-3 gap-1.5 items-stretch msg-enter';
 
       actionBox.innerHTML = PRODUCT_OPTIONS.map(p => `
         <button type="button" onclick="selectProduct('${escapeAttr(p.label)}')"
-          class="text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-brand-600 hover:bg-brand-50/60 transition shadow-xs group">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-bold text-xs sm:text-[13px] text-slate-900 group-hover:text-brand-800">${escapeHTML(p.label)}</span>
-            <span class="text-brand-600 text-xs font-bold shrink-0">Chọn →</span>
+          class="text-center p-2.5 rounded-xl border border-[#E6D5A9] bg-white active:scale-[0.98] hover:border-[#193C6B] transition shadow-xs flex flex-col justify-between gap-1.5 group">
+          <div class="space-y-1">
+            <div class="text-[10.5px] font-bold text-[#193C6B] leading-none">Máy phân khúc</div>
+            <div class="text-[11.5px] font-black text-rose-600 leading-tight">${escapeHTML(p.priceRange)}</div>
+            <p class="text-[10px] text-slate-500 leading-tight">${escapeHTML(p.desc)}</p>
           </div>
-          <p class="text-[11.5px] text-slate-500 mt-0.5">${escapeHTML(p.desc)}</p>
+          <span class="block w-full py-1 rounded-lg bg-[#193C6B] group-hover:bg-[#132e54] text-amber-200 text-[10.5px] font-extrabold">Chọn →</span>
         </button>
       `).join('');
 
