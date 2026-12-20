@@ -671,18 +671,18 @@
 
       const actionBox = document.createElement('div');
       actionBox.id = 'step1-box';
-      actionBox.className = 'pl-9 space-y-2.5 msg-enter';
+      actionBox.className = 'space-y-2.5 msg-enter';
 
       const chipsHtml = HEALTH_ISSUES.map(item => `
         <button type="button" data-issue="${escapeHTML(item.label)}" onclick="toggleIssueChip(this)"
-          class="issue-chip w-full text-left flex items-center gap-2.5 px-3.5 py-3 rounded-xl border border-slate-200 bg-white active:scale-[0.99] text-[13px] font-medium text-slate-700 shadow-xs transition">
-          <span class="text-base shrink-0">${item.icon}</span>
-          <span class="flex-1 leading-snug">${escapeHTML(item.label)}</span>
+          class="issue-chip w-full h-full text-center flex flex-col items-center justify-center gap-1.5 px-2 py-2.5 rounded-xl border border-[#E6D5A9] bg-white active:scale-[0.98] text-[11px] font-semibold text-slate-700 shadow-xs transition min-h-[84px]">
+          <span class="text-lg leading-none shrink-0">${item.icon}</span>
+          <span class="leading-tight">${escapeHTML(item.label)}</span>
         </button>
       `).join('');
 
       actionBox.innerHTML = `
-        <div class="flex flex-col gap-2">${chipsHtml}</div>
+        <div class="grid grid-cols-3 gap-1.5 items-stretch">${chipsHtml}</div>
         <div>
           <button type="button" id="btn-step1-next" disabled onclick="confirmStep1()"
             class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-extrabold shadow-sm transition">
@@ -698,12 +698,12 @@
       const idx = state.issues.indexOf(label);
       if (idx === -1) {
         state.issues.push(label);
-        btn.classList.add('border-brand-600', 'bg-brand-50', 'text-brand-800', 'font-bold', 'ring-1', 'ring-brand-500');
-        btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+        btn.classList.add('border-[#193C6B]', 'bg-[#EEF3F9]', 'text-[#193C6B]', 'font-bold', 'ring-1', 'ring-[#D4AF37]');
+        btn.classList.remove('border-[#E6D5A9]', 'bg-white', 'text-slate-700');
       } else {
         state.issues.splice(idx, 1);
-        btn.classList.remove('border-brand-600', 'bg-brand-50', 'text-brand-800', 'font-bold', 'ring-1', 'ring-brand-500');
-        btn.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+        btn.classList.remove('border-[#193C6B]', 'bg-[#EEF3F9]', 'text-[#193C6B]', 'font-bold', 'ring-1', 'ring-[#D4AF37]');
+        btn.classList.add('border-[#E6D5A9]', 'bg-white', 'text-slate-700');
       }
       document.getElementById('btn-step1-next').disabled = state.issues.length === 0;
     }
@@ -874,10 +874,9 @@
             <select id="cust-time" required
               class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
               <option value="Tư vấn ngay bây giờ">Tư vấn ngay bây giờ</option>
-              <option value="Buổi sáng (8h00 – 12h00)">Buổi sáng (8h00 – 12h00)</option>
-              <option value="Buổi chiều (13h30 – 17h30)">Buổi chiều (13h30 – 17h30)</option>
-              <option value="Buổi tối (18h00 – 21h00)">Buổi tối (18h00 – 21h00)</option>
-              <option value="Cuối tuần / Giờ linh hoạt">Cuối tuần / Giờ linh hoạt</option>
+              <option value="Buổi sáng (8h – 12h30)">Buổi sáng (8h – 12h30)</option>
+              <option value="Buổi chiều (12h30 – 17h30)">Buổi chiều (12h30 – 17h30)</option>
+              <option value="Buổi tối (17h30 – 22h)">Buổi tối (17h30 – 22h)</option>
             </select>
           </div>
           <div>
