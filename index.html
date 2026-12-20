@@ -133,11 +133,7 @@
       <div class="px-3 py-2 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0 flex-1">
           <div class="relative shrink-0">
-            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#193C6B] to-[#0d213d] text-amber-300 flex items-center justify-center ring-2 ring-[#D4AF37]/80 shadow-sm">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-              </svg>
-            </div>
+            <img src="images/bac-si.jpg" alt="Bác sĩ tư vấn" class="w-10 h-10 rounded-full object-cover object-top ring-2 ring-[#D4AF37]/80 shadow-sm bg-[#193C6B]">
             <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-[#FFFDF9] rounded-full"></span>
           </div>
           <div class="min-w-0 flex-1">
@@ -612,9 +608,7 @@
       const wrap = document.createElement('div');
       wrap.className = 'flex items-start gap-2.5 msg-enter';
       wrap.innerHTML = `
-        <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#193C6B] to-[#0d213d] text-amber-300 ring-1 ring-[#D4AF37]/70 flex items-center justify-center text-[10px] font-extrabold shrink-0 mt-1 shadow-sm">
-          TV
-        </div>
+        <img src="images/bac-si.jpg" alt="Bác sĩ" class="w-7 h-7 rounded-full object-cover object-top ring-1 ring-[#D4AF37]/80 shrink-0 mt-1 shadow-sm bg-[#193C6B]">
         <div class="max-w-[88%] bg-white border border-[#E6D5A9] rounded-2xl rounded-tl-sm px-4 py-3 text-[13.5px] leading-relaxed text-slate-800 shadow-sm">
           ${htmlContent}
         </div>
@@ -640,7 +634,7 @@
       const typing = document.createElement('div');
       typing.className = 'flex items-start gap-2.5 msg-enter';
       typing.innerHTML = `
-        <div class="w-7 h-7 rounded-full bg-brand-700 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-1">TV</div>
+        <img src="images/bac-si.jpg" alt="Bác sĩ" class="w-7 h-7 rounded-full object-cover object-top ring-1 ring-[#D4AF37]/80 shrink-0 mt-1 shadow-sm bg-[#193C6B]">
         <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1.5 shadow-sm">
           <span class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></span>
           <span class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></span>
