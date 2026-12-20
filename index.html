@@ -860,7 +860,7 @@
 
         <form id="consult-form" onsubmit="handleConsultSubmit(event)" class="space-y-2.5 pt-1 border-t border-slate-100">
           <div>
-            <label for="cust-name" class="block text-[11.5px] font-bold text-slate-700 mb-1">Tên hoặc cách xưng hô của Bác *</label>
+            <label for="cust-name" class="block text-[11.5px] font-bold text-slate-700 mb-1">Tên khách hàng *</label>
             <input type="text" id="cust-name" required placeholder="VD: Bác Hùng / Cô Hương"
               class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-brand-500">
           </div>
@@ -870,8 +870,19 @@
               class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-brand-500">
           </div>
           <div>
+            <label for="cust-time" class="block text-[11.5px] font-bold text-slate-700 mb-1">Thời gian mong muốn nhận tư vấn *</label>
+            <select id="cust-time" required
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="Tư vấn ngay bây giờ">Tư vấn ngay bây giờ</option>
+              <option value="Buổi sáng (8h00 – 12h00)">Buổi sáng (8h00 – 12h00)</option>
+              <option value="Buổi chiều (13h30 – 17h30)">Buổi chiều (13h30 – 17h30)</option>
+              <option value="Buổi tối (18h00 – 21h00)">Buổi tối (18h00 – 21h00)</option>
+              <option value="Cuối tuần / Giờ linh hoạt">Cuối tuần / Giờ linh hoạt</option>
+            </select>
+          </div>
+          <div>
             <label for="cust-note" class="block text-[11.5px] font-semibold text-slate-600 mb-1">Ghi chú thêm (không bắt buộc)</label>
-            <input type="text" id="cust-note" value="${escapeHTML(state.interestedModel ? 'Quan tâm mẫu: ' + state.interestedModel : '')}" placeholder="VD: Cần tư vấn vào buổi tối, nặng 65kg..."
+            <input type="text" id="cust-note" value="${escapeHTML(state.interestedModel ? 'Quan tâm mẫu: ' + state.interestedModel : '')}" placeholder="VD: Nặng 65kg, cao 1m65..."
               class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-base focus:outline-none focus:ring-2 focus:ring-brand-500">
           </div>
           <button type="submit" id="btn-submit-consult"
@@ -890,13 +901,14 @@
 
       const name = document.getElementById('cust-name').value.trim();
       const phone = document.getElementById('cust-phone').value.trim();
+      const consultTime = document.getElementById('cust-time').value;
       const userNote = document.getElementById('cust-note').value.trim();
       const submitTime = new Date().toLocaleString('vi-VN', { hour12: false });
 
       const issuesStr = state.issues.join(', ');
       const focusStr = state.focusAreas.join(', ');
       const productCombined = `${state.product} | ${state.machineType}`;
-      const noteCombined = `Vấn đề SK: ${issuesStr} | Tập trung: ${focusStr}` + (userNote ? ` | Ghi chú: ${userNote}` : '');
+      const noteCombined = `Vấn đề SK: ${issuesStr} | Tập trung: ${focusStr} | Hẹn tư vấn: ${consultTime}` + (userNote ? ` | Ghi chú: ${userNote}` : '');
 
       btn.disabled = true;
       btn.textContent = 'Đang gửi hồ sơ tới chuyên viên...';
@@ -905,6 +917,7 @@
         time: submitTime,
         name,
         phone,
+        consultTime,
         issues: issuesStr,
         product: state.product,
         machineType: state.machineType,
@@ -923,17 +936,18 @@
         const tgText =
           `🩺 <b>KHÁCH HÀNG CẦN TƯ VẤN MÁY KÉO GIÃN!</b>\n` +
           `━━━━━━━━━━━━━━━━━━━━\n` +
-          `👤 <b>Khách hàng:</b> ${escapeHTML(name)}\n` +
+          `👤 <b>Tên khách hàng:</b> ${escapeHTML(name)}\n` +
           `📞 <b>SĐT / Zalo:</b> ${escapeHTML(phone)}\n` +
+          `🕒 <b>Thời gian muốn tư vấn:</b> ${escapeHTML(consultTime)}\n` +
           `🩹 <b>Vấn đề sức khỏe:</b> ${escapeHTML(issuesStr)}\n` +
           `📦 <b>Phân khúc quan tâm:</b> ${escapeHTML(state.product)}\n` +
           `⚙️ <b>Loại máy mong muốn:</b> ${escapeHTML(state.machineType)}\n` +
           `🎯 <b>Tập trung kéo giãn:</b> ${escapeHTML(focusStr)}\n` +
           `📝 <b>Ghi chú thêm:</b> ${escapeHTML(userNote || 'Không có')}\n` +
           `🌐 <b>Địa chỉ IP:</b> ${escapeHTML(clientIP)}\n` +
-          `⏰ <b>Thời gian:</b> ${escapeHTML(submitTime)}\n` +
+          `⏰ <b>Thời gian gửi:</b> ${escapeHTML(submitTime)}\n` +
           `━━━━━━━━━━━━━━━━━━━━\n` +
-          `⚡ <i>Chuyên viên gọi tư vấn đúng nhu cầu ngay!</i>`;
+          `⚡ <i>Chuyên viên gọi tư vấn đúng lịch hẹn ngay!</i>`;
 
         fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
           method: 'POST',
@@ -978,6 +992,7 @@
         document.getElementById('modal-cust-name').textContent = name;
         document.getElementById('modal-cust-phone').textContent = phone;
         document.getElementById('modal-summary').innerHTML = `
+          <div><strong>• Thời gian hẹn tư vấn:</strong> ${escapeHTML(consultTime)}</div>
           <div><strong>• Vấn đề:</strong> ${escapeHTML(issuesStr)}</div>
           <div><strong>• Phân khúc:</strong> ${escapeHTML(state.product)}</div>
           <div><strong>• Loại máy:</strong> ${escapeHTML(state.machineType)}</div>
@@ -1258,7 +1273,7 @@
             <span class="text-[11px] text-slate-400">${escapeHTML(l.time)}</span>
           </div>
           <div class="text-[11.5px] text-slate-600">
-            <strong>Vấn đề:</strong> ${escapeHTML(l.issues)} | <strong>Phân khúc:</strong> ${escapeHTML(l.product)} | <strong>Loại máy:</strong> ${escapeHTML(l.machineType || l.budget || '')} | <strong>Tập trung:</strong> ${escapeHTML(l.focusAreas || '')}
+            <strong>Vấn đề:</strong> ${escapeHTML(l.issues)} | <strong>Phân khúc:</strong> ${escapeHTML(l.product)} | <strong>Loại máy:</strong> ${escapeHTML(l.machineType || l.budget || '')} | <strong>Tập trung:</strong> ${escapeHTML(l.focusAreas || '')}${l.consultTime ? ` | <strong>Hẹn tư vấn:</strong> ${escapeHTML(l.consultTime)}` : ''}
           </div>
           ${l.note ? `<div class="text-[11px] text-slate-500">Ghi chú: ${escapeHTML(l.note)}</div>` : ''}
         </div>
@@ -1289,9 +1304,9 @@
         alert('Chưa có dữ liệu để xuất.');
         return;
       }
-      const headers = ['Thoi Gian', 'Ho Ten', 'So Dien Thoai', 'Van De Suc Khoe', 'Phan Khuc San Pham', 'Loai May', 'Phan Tap Trung Keo Gian', 'Ghi Chu', 'IP'];
+      const headers = ['Thoi Gian', 'Ten Khach Hang', 'So Dien Thoai', 'Thoi Gian Muon Tu Van', 'Van De Suc Khoe', 'Phan Khuc San Pham', 'Loai May', 'Phan Tap Trung Keo Gian', 'Ghi Chu', 'IP'];
       const rows = leads.map(l => [
-        l.time, l.name, "'" + l.phone, l.issues, l.product, l.machineType || l.budget || '', l.focusAreas || '', l.note || '', l.ip || ''
+        l.time, l.name, "'" + l.phone, l.consultTime || '', l.issues, l.product, l.machineType || l.budget || '', l.focusAreas || '', l.note || '', l.ip || ''
       ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
 
       const csvContent = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
