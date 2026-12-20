@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Tư Vấn Chọn Máy Kéo Giãn Cột Sống Phù Hợp Thể Trạng & Ngân Sách</title>
+  <meta name="description" content="Trò chuyện nhanh 30 giây cùng chuyên viên để được tư vấn máy kéo giãn cột sống lưng, cổ, vai gáy phù hợp nhất với tình trạng sức khỏe và mức ngân sách của bạn.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef3f9',
+              100: '#d9e4f2',
+              200: '#b8cce6',
+              500: '#2b5ca1',
+              600: '#1f4b87',
+              700: '#193C6B',
+              800: '#132e54',
+              900: '#0d213d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f1f5f9;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-enter {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+
+    @keyframes typingDot {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+    .typing-dot:nth-child(1) { animation: typingDot 1.2s infinite 0s; }
+    .typing-dot:nth-child(2) { animation: typingDot 1.2s infinite 0.2s; }
+    .typing-dot:nth-child(3) { animation: typingDot 1.2s infinite 0.4s; }
+
+    /* Custom scrollbar cho khung chat */
+    .chat-scroll::-webkit-scrollbar { width: 5px; }
+    .chat-scroll::-webkit-scrollbar-track { background: transparent; }
+    .chat-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    /* Hiệu ứng ánh sáng lướt cho Banner Đặt Lịch */
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      45%, 100% { transform: translateX(260%) skewX(-20deg); }
+    }
+    .banner-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      animation: shimmerSweep 3.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Hiệu ứng nhịp nổi lần lượt cho 3 thẻ Chính Sách Rowanto */
+    @keyframes policySpotlight {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 4px 12px rgba(25, 60, 107, 0.08);
+      }
+      50% {
+        transform: translateY(-4px) scale(1.025);
+        box-shadow: 0 10px 22px rgba(25, 60, 107, 0.2);
+      }
+    }
+    .policy-card {
+      animation: policySpotlight 3.6s ease-in-out infinite;
+    }
+    .policy-card-1 { animation-delay: 0s; }
+    .policy-card-2 { animation-delay: 1.2s; }
+    .policy-card-3 { animation-delay: 2.4s; }
+
+    @keyframes iconPulseSoft {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(25, 60, 107, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(25, 60, 107, 0); }
+    }
+    .policy-icon {
+      animation: iconPulseSoft 2.4s ease-in-out infinite;
+    }
+  </style>
+
+  <!-- Meta Pixel Code (Cấu hình mặc định hoặc qua F2 Admin) -->
+  <script>
+    const DEFAULT_FB_PIXEL_ID = localStorage.getItem('cfg_fb_pixel_id') || '';
+    if (DEFAULT_FB_PIXEL_ID) {
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', DEFAULT_FB_PIXEL_ID);
+      fbq('track', 'PageView');
+    }
+  </script>
+</head>
+<body class="bg-slate-200 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- MAIN CONTAINER (Mobile-Only App Shell 430px) -->
+  <div class="max-w-[430px] mx-auto min-h-[100dvh] flex flex-col bg-white shadow-2xl border-x border-slate-200/80">
+
+    <!-- STICKY HEADER: CHUYÊN VIÊN TƯ VẤN -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+      <div class="px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="relative shrink-0">
+            <div class="w-11 h-11 rounded-full bg-[#193C6B] text-white flex items-center justify-center shadow-sm">
+              <!-- Icon Y tế / Chuyên viên -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+            </div>
+            <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 class="font-bold text-sm sm:text-base text-slate-900 leading-tight">Chuyên Viên Tư Vấn Máy Kéo Giãn</h1>
+              <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-brand-50 text-brand-700 border border-brand-200">1-1</span>
+            </div>
+            <p class="text-xs text-emerald-600 font-medium flex items-center gap-1 mt-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+              <span>Đang trực tuyến • Hỗ trợ chọn máy đúng nhu cầu</span>
+            </p>
+          </div>
+        </div>
+
+        <button type="button" onclick="resetChat()" title="Bắt đầu lại cuộc trò chuyện"
+          class="text-xs font-semibold text-slate-500 hover:text-brand-700 bg-slate-100 hover:bg-brand-50 px-2.5 py-1.5 rounded-lg transition shrink-0">
+          Làm lại
+        </button>
+      </div>
+
+      <!-- Thanh tiến trình khai thác nhu cầu -->
+      <div class="px-4 pb-2.5">
+        <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1">
+          <span id="progress-label">Bước 1/4: Tình trạng sức khỏe</span>
+          <span id="progress-percent" class="text-brand-700">25%</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-brand-500 to-brand-700 rounded-full transition-all duration-500" style="width: 25%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BANNER NỔI BẬT ĐỊNH HƯỚNG -->
+    <div class="relative overflow-hidden banner-shimmer bg-gradient-to-r from-[#193C6B] via-[#25579b] to-[#193C6B] px-3 py-2.5 text-center shadow-md">
+      <div class="relative z-10 flex items-center justify-center gap-1.5 text-[11.5px] text-white font-extrabold tracking-wide">
+        <span class="inline-flex h-2 w-2 rounded-full bg-amber-300 animate-ping shrink-0"></span>
+        <span class="text-amber-300">★</span>
+        <span>ĐẶT LỊCH TƯ VẤN MÁY KÉO GIÃN CHÍNH HÃNG</span>
+        <span class="text-amber-300">★</span>
+      </div>
+    </div>
+
+    <!-- KHU VỰC HỘI THOẠI (CHAT AREA) -->
+    <section id="chat-container" class="flex-1 px-3 py-3.5 space-y-3.5 bg-slate-50/70">
+      <!-- Tin nhắn và câu hỏi sẽ được render động tại đây -->
+    </section>
+
+    <!-- KHỐI CỦNG CỐ NIỀM TIN BÊN DƯỚI KHUNG CHAT -->
+    <section class="bg-white border-t border-slate-200 px-3 py-5 space-y-5">
+      <!-- Chính sách mua hàng Rowanto (Nổi bật + Chuyển động) -->
+      <div class="rounded-2xl bg-gradient-to-b from-[#193C6B]/[0.07] via-[#eef3f9]/60 to-white border-2 border-[#193C6B]/25 p-3 shadow-md">
+        <div class="text-center mb-3">
+          <span class="inline-block bg-[#193C6B] text-amber-300 text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full mb-1 shadow-xs">
+            Quyền lợi đặc biệt
+          </span>
+          <h2 class="text-xs font-black uppercase tracking-wide text-[#193C6B] leading-snug">
+            CHÍNH SÁCH MUA MÁY KÉO GIÃN CỘT SỐNG ROWANTO
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 text-center">
+          <div class="policy-card policy-card-1 p-2 rounded-xl bg-white border-2 border-[#193C6B]/20 flex flex-col items-center justify-start">
+            <div class="policy-icon w-9 h-9 mb-1.5 rounded-full bg-[#193C6B] text-white flex items-center justify-center shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <p class="text-[10.5px] font-extrabold text-[#193C6B] leading-tight">Bảo hành chính hãng 24 tháng</p>
+          </div>
+
+          <div class="policy-card policy-card-2 p-2 rounded-xl bg-white border-2 border-[#193C6B]/20 flex flex-col items-center justify-start">
+            <div class="policy-icon w-9 h-9 mb-1.5 rounded-full bg-[#193C6B] text-white flex items-center justify-center shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+            </div>
+            <p class="text-[10.5px] font-extrabold text-[#193C6B] leading-tight">TƯ VẤN + LẮP ĐẶT TẠI NHÀ</p>
+          </div>
+
+          <div class="relative policy-card policy-card-3 p-2 rounded-xl bg-gradient-to-b from-amber-50 to-white border-2 border-amber-400 flex flex-col items-center justify-start">
+            <span class="absolute -top-2 right-1 bg-rose-600 text-white text-[8.5px] font-black uppercase px-1.5 py-0.5 rounded-full shadow-xs animate-bounce">
+              HOT
+            </span>
+            <div class="policy-icon w-9 h-9 mb-1.5 rounded-full bg-gradient-to-br from-amber-500 to-rose-600 text-white flex items-center justify-center shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
+            </div>
+            <p class="text-[10.5px] font-extrabold text-[#193C6B] leading-tight">
+              ƯU ĐÃI MUA SẢN PHẨM CHỈ VỚI <span class="text-rose-600 font-black">5.000đ</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Nút Xem Các Dòng Máy Kéo Giãn Cột Sống -->
+        <div class="mt-3 text-center">
+          <button type="button" onclick="openProductsModal()"
+            class="relative overflow-hidden banner-shimmer w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#193C6B] via-[#25579b] to-[#193C6B] text-white text-xs font-extrabold tracking-wide shadow-md shadow-[#193C6B]/25 active:scale-[0.98] transition">
+            <span>XEM CÁC DÒNG MÁY KÉO GIÃN CỘT SỐNG</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Phản hồi khách hàng thực tế -->
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Khách hàng đã được tư vấn &amp; sử dụng</h3>
+        <div class="space-y-2.5">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900">Chú Minh (56 tuổi, Hà Nội)</span>
+              <span class="text-amber-500 font-bold">★★★★★</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">"Tôi bị thoát vị L4-L5, lúc đầu định mua đại cái đai rẻ nhưng bạn tư vấn hỏi kỹ cân nặng với ngân sách tầm 4 triệu nên khuyên lấy ghế kéo cơ. Dùng 2 tuần nay sáng dậy đỡ ê lưng hẳn."</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900">Chị Thảo (34 tuổi, TP.HCM)</span>
+              <span class="text-amber-500 font-bold">★★★★★</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">"Làm văn phòng đau cổ vai gáy tê xuống tay. Nhắn trên web xong 2 phút có bạn gọi gửi video mẫu đai kéo cổ hơn 1 triệu, hướng dẫn cách kéo nhẹ đúng tư thế rất tận tình."</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="pt-2 border-t border-slate-100 text-center text-[11px] text-slate-400">
+        © 2026 Trung Tâm Tư Vấn Thiết Bị Kéo Giãn Cột Sống Tại Nhà • Bảo mật thông tin khách hàng 100%
+      </footer>
+    </section>
+  </div>
+
+  <!-- BOTTOM SHEET POPUP: TOP 6 MÁY KÉO GIÃN HOT NHẤT 2027 (TỐI ƯU MOBILE) -->
+  <div id="products-modal" onclick="if(event.target===this) closeProductsModal()" class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-end justify-center hidden">
+    <div class="bg-white w-full max-w-[430px] h-[91dvh] rounded-t-3xl flex flex-col shadow-2xl overflow-hidden msg-enter">
+      <!-- Tay kéo & Header -->
+      <div class="shrink-0 bg-gradient-to-r from-[#193C6B] via-[#25579b] to-[#193C6B] text-white px-4 pt-2 pb-3">
+        <div class="w-10 h-1 bg-white/35 rounded-full mx-auto mb-2.5"></div>
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="bg-amber-400 text-[#193C6B] text-[9.5px] font-black uppercase px-2 py-0.5 rounded-full">HOT 2027</span>
+              <h3 class="font-extrabold text-[13.5px]">6 MÁY KÉO GIÃN ROWANTO</h3>
+            </div>
+            <p class="text-[11px] text-amber-200 font-medium mt-0.5">Chạm để chọn mẫu Bác muốn tư vấn</p>
+          </div>
+          <button type="button" onclick="closeProductsModal()" aria-label="Đóng cửa sổ"
+            class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg font-bold shrink-0">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- Lưới 2 cột trong vùng cuộn độc lập để không bao giờ bị cắt nội dung dưới thẻ -->
+      <div class="flex-1 min-h-0 overflow-y-auto p-2.5 bg-slate-100">
+        <div id="products-grid" class="grid grid-cols-2 gap-2.5">
+          <!-- 6 dòng máy + video được render từ HOT_2027_MACHINES -->
+        </div>
+      </div>
+
+      <!-- Thanh hành động nhanh thuận tiện ngón cái -->
+      <div class="shrink-0 p-2.5 bg-white border-t border-slate-200">
+        <button type="button" onclick="closeProductsModal(); window.scrollTo({ top: 0, behavior: 'smooth' });"
+          class="w-full py-2.5 rounded-xl bg-[#193C6B] active:bg-[#132e54] text-white font-extrabold text-xs tracking-wide shadow-sm transition">
+          TƯ VẪN CỤ THỂ HƠN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET ĐẶT HÀNG NHANH KHI CHỌN "ĐẶT HÀNG" -->
+  <div id="quick-order-modal" onclick="if(event.target===this) closeQuickOrderModal()" class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-end justify-center hidden">
+    <div class="bg-white w-full max-w-[430px] rounded-t-3xl shadow-2xl overflow-hidden msg-enter">
+      <div class="bg-[#193C6B] text-white px-4 py-3 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-extrabold text-sm">ĐẶT HÀNG NHANH CHÍNH HÃNG</h3>
+          <p class="text-[11px] text-amber-300 font-medium">Kiểm tra hàng trước khi thanh toán • Bảo hành 24 tháng</p>
+        </div>
+        <button type="button" onclick="closeQuickOrderModal()" class="w-8 h-8 rounded-full bg-white/15 text-white font-bold text-lg">&times;</button>
+      </div>
+
+      <form id="quick-order-form" onsubmit="handleQuickOrderSubmit(event)" class="p-4 space-y-3 text-xs">
+        <div class="p-2.5 rounded-xl bg-brand-50 border border-brand-200 flex items-center justify-between gap-2">
+          <div class="font-extrabold text-[#193C6B] text-xs leading-snug" id="qo-model-name"></div>
+          <div class="font-black text-rose-600 text-sm shrink-0" id="qo-model-price"></div>
+        </div>
+        <div>
+          <label for="qo-name" class="block font-bold text-slate-700 mb-1">Họ và tên của Bác *</label>
+          <input type="text" id="qo-name" required placeholder="VD: Bác Hùng / Cô Hương"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-brand-500">
+        </div>
+        <div>
+          <label for="qo-phone" class="block font-bold text-slate-700 mb-1">Số điện thoại nhận hàng *</label>
+          <input type="tel" id="qo-phone" required pattern="[0-9]{9,11}" placeholder="VD: 0988123456"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-brand-500">
+        </div>
+        <div>
+          <label for="qo-address" class="block font-bold text-slate-700 mb-1">Địa chỉ nhận &amp; lắp đặt tại nhà *</label>
+          <input type="text" id="qo-address" required placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/TP"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-brand-500">
+        </div>
+        <button type="submit" id="btn-submit-qo"
+          class="w-full py-3 rounded-xl bg-rose-600 active:bg-rose-700 text-white font-extrabold text-sm shadow-md transition">
+          XÁC NHẬN ĐẶT HÀNG NGAY
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL THÀNH CÔNG -->
+  <div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl space-y-4 msg-enter">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+      </div>
+      <div>
+        <h3 class="text-lg font-extrabold text-slate-900">ĐÃ GHI NHẬN HỒ SƠ TƯ VẤN!</h3>
+        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+          Cảm ơn <strong id="modal-cust-name" class="text-slate-900"></strong>! Chuyên viên đã nhận được tình trạng sức khỏe &amp; ngân sách của bạn và sẽ liên hệ qua SĐT/Zalo <strong id="modal-cust-phone" class="text-brand-700"></strong> trong ít phút tới.
+        </p>
+      </div>
+      <div id="modal-summary" class="bg-brand-50 border border-brand-100 rounded-xl p-3 text-left text-xs space-y-1 text-slate-700"></div>
+      <button type="button" onclick="closeSuccessModal()" class="w-full py-2.5 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl text-sm transition">
+        Đã hiểu &amp; Đóng
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL ADMIN BÍ MẬT (BẤM PHÍM F2 ĐỂ MỞ) -->
+  <div id="admin-modal" class="fixed inset-0 bg-slate-900/75 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Quản Trị Lead Tư Vấn (Phím tắt F2)</h3>
+          <p class="text-xs text-slate-300">Cấu hình Telegram, Google Sheet, Meta Pixel &amp; Xuất Excel</p>
+        </div>
+        <button type="button" onclick="toggleAdminModal(false)" class="text-slate-300 hover:text-white text-xl font-bold px-2">&times;</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 text-xs">
+        <!-- Cấu hình kết nối -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <h4 class="font-bold text-slate-900 text-sm">1. Cấu hình đẩy thông báo &amp; lưu trữ</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Telegram Bot Token</label>
+              <input id="cfg-tg-token" type="text" placeholder="VD: 8947219302:AAFA..." class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Telegram Chat ID</label>
+              <input id="cfg-tg-chatid" type="text" placeholder="VD: -5440398762" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Google Sheet Web App URL</label>
+              <input id="cfg-gsheet-url" type="text" placeholder="https://script.google.com/macros/s/..." class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Meta Pixel ID (Facebook Ads)</label>
+              <input id="cfg-fb-pixel" type="text" placeholder="VD: 123456789012345" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" onclick="saveAdminConfig()" class="px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-lg transition">
+              Lưu cấu hình vào trình duyệt
+            </button>
+          </div>
+        </div>
+
+        <!-- Danh sách khách đã để lại thông tin -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-slate-900 text-sm">2. Khách hàng đã gửi yêu cầu (<span id="lead-count">0</span>)</h4>
+            <div class="flex gap-2">
+              <button type="button" onclick="exportLeadsCSV()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg">
+                Xuất Excel (.CSV)
+              </button>
+              <button type="button" onclick="clearLeads()" class="px-3 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold rounded-lg">
+                Xóa bộ nhớ tạm
+              </button>
+            </div>
+          </div>
+          <div id="admin-lead-list" class="border border-slate-200 rounded-xl divide-y divide-slate-100 max-h-60 overflow-y-auto bg-white"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT XỬ LÝ HỘI THOẠI & GỬI DỮ LIỆU -->
+  <script>
+    // =========================================================================
+    // CẤU HÌNH MẶC ĐỊNH (ĐIỀN TRỰC TIẾP HOẶC ĐỔI BẰNG PHÍM F2)
+    // =========================================================================
+    const DEFAULT_CONFIG = {
+      GOOGLE_SHEET_WEBAPP_URL: "", // Dán link Web App từ Google Apps Script vào đây
+      TELEGRAM_BOT_TOKEN: "",      // Dán Bot Token từ @BotFather vào đây
+      TELEGRAM_CHAT_ID: "",        // Dán Chat ID nhóm Telegram nhận thông báo
+      CATALOG_URL: "",             // Nếu muốn nút "XEM CÁC DÒNG MÁY..." mở link web khác, dán link vào đây
+    };
+
+    function getConfig(key) {
+      const saved = localStorage.getItem('cfg_' + key);
+      if (saved && saved.trim() !== '') return saved.trim();
+      return DEFAULT_CONFIG[key] || '';
+    }
+
+    // Dữ liệu lựa chọn chuẩn cho 3 nhóm nhu cầu
+    const HEALTH_ISSUES = [
+      { id: 'lung', label: 'Đau thắt lưng / Thoát vị đĩa đệm lưng', icon: '🦴' },
+      { id: 'co', label: 'Đau mỏi cổ / Thoái hóa đốt sống cổ', icon: '🦒' },
+      { id: 'vaigay', label: 'Đau vai gáy / Tê bì xuống tay', icon: '💆' },
+      { id: 'cotsong', label: 'Đau dọc cột sống / Cứng lưng sáng dậy', icon: '🧍' },
+      { id: 'phongngua', label: 'Phòng ngừa / Chăm sóc người lớn tuổi', icon: '❤️' },
+      { id: 'nguoithan', label: 'Mua cho người thân', icon: '👨‍👩‍👧‍👦' }
+    ];
+
+    const PRODUCT_OPTIONS = [
+      { id: '1-2tr', label: 'Máy phân khúc từ 1 triệu đến 2 triệu', desc: 'Gọn nhẹ, dễ dùng hằng ngày tại nhà' },
+      { id: '2-3tr', label: 'Máy phân khúc từ 2 triệu đến 3 triệu', desc: 'Dòng phổ thông bán chạy, khung chắc chắn & lực kéo êm' },
+      { id: '3-4tr', label: 'Máy phân khúc từ 3 triệu đến 4 triệu', desc: 'Dòng nâng cấp, hỗ trợ kéo giãn chuyên sâu & đa năng' }
+    ];
+
+    const MACHINE_TYPE_OPTIONS = [
+      { id: 'co', label: 'Máy kéo giãn cơ', desc: 'Điều chỉnh lực kéo bằng tay quay / cơ học bền bỉ' },
+      { id: 'dien', label: 'Máy kéo giãn điện', desc: 'Tự động kéo giãn bằng điện, thao tác nhẹ nhàng' }
+    ];
+
+    const FOCUS_AREA_OPTIONS = [
+      { id: 'co', label: 'Cổ', icon: '🦒' },
+      { id: 'lung', label: 'Lưng', icon: '🦴' },
+      { id: 'chan', label: 'Chân', icon: '🦵' },
+      { id: 'cotsong', label: 'Cột sống', icon: '🧍' }
+    ];
+
+    // Danh sách 6 dòng máy kéo giãn HOT nhất 2027 kèm giá gốc/giá sale & video trong thư mục video/
+    const HOT_2027_MACHINES = [
+      {
+        name: 'Máy kéo giãn cơ lưng Rowanto D11 Max Ultra 2027',
+        badge: 'HOT 2027',
+        badgeClass: 'bg-rose-600 text-white',
+        tag: 'Chuyên kéo giãn cơ lưng',
+        originalPrice: '4.950.000đ',
+        salePrice: '3.950.000đ',
+        discount: '-20%',
+        orderUrl: 'https://d11.rexin.vn/',
+        video: 'video/Máy kéo giãn cơ lưng Rowanto D11 Max Ultra 2027.mp4'
+      },
+      {
+        name: 'Máy kéo giãn cơ lưng Rowanto D26 Signature',
+        badge: 'Signature',
+        badgeClass: 'bg-[#193C6B] text-amber-300',
+        tag: 'Chuyên kéo giãn cơ lưng',
+        originalPrice: '6.250.000đ',
+        salePrice: '4.950.000đ',
+        discount: '-21%',
+        orderUrl: 'http://d26sig.rexin.vn/',
+        video: 'video/Máy kéo giãn cơ lưng Rowanto D26 Signature.mp4'
+      },
+      {
+        name: 'Máy kéo giãn cơ lưng Rowanto D26 Premium',
+        badge: 'Premium',
+        badgeClass: 'bg-amber-100 text-amber-800',
+        tag: 'Chuyên kéo giãn cơ lưng',
+        originalPrice: '5.950.000đ',
+        salePrice: '4.850.000đ',
+        discount: '-18%',
+        orderUrl: 'http://d26sig.rexin.vn/',
+        video: 'video/Máy kéo giãn cơ lưng Rowanto D26 Premium.mp4'
+      },
+      {
+        name: 'Máy kéo giãn cơ lưng Rowanto D12 Pro',
+        badge: 'Pro',
+        badgeClass: 'bg-brand-100 text-[#193C6B]',
+        tag: 'Chuyên kéo giãn cơ lưng',
+        originalPrice: '5.125.000đ',
+        salePrice: '4.350.000đ',
+        discount: '-15%',
+        orderUrl: '', // Chưa gắn link
+        video: 'video/Máy kéo giãn cơ lưng Rowanto D12 Pro.mp4'
+      },
+      {
+        name: 'Máy kéo giãn cổ lưng Rowanto LC01',
+        badge: 'Cổ & Lưng',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        tag: 'Kéo giãn kết hợp cổ & lưng',
+        originalPrice: '5.650.000đ',
+        salePrice: '4.550.000đ',
+        discount: '-19%',
+        flipX: true,
+        orderUrl: 'https://lc01.rexin.vn/',
+        video: 'video/Máy kéo giãn cổ lưng Rowanto LC01.mp4'
+      },
+      {
+        name: 'Máy kéo giãn cơ lưng Rowanto D10 Plus',
+        badge: 'D10 Plus',
+        badgeClass: 'bg-slate-200 text-slate-800',
+        tag: 'Chuyên kéo giãn cơ lưng',
+        originalPrice: '3.225.000đ',
+        salePrice: '2.350.000đ',
+        discount: '-27%',
+        orderUrl: '', // Chưa gắn link
+        video: 'video/Máy kéo giãn cơ lưng Rowanto D10 Plus.mp4'
+      }
+    ];
+
+    // Trạng thái cuộc hội thoại
+    const state = {
+      step: 1,
+      issues: [],
+      product: '',
+      machineType: '',
+      focusAreas: [],
+      interestedModel: '',
+      submitted: false
+    };
+
+    // Tự động nhận diện IP khách hàng
+    let clientIP = 'Đang lấy IP...';
+    (function fetchClientIP() {
+      fetch('https://api.ipify.org?format=json')
+        .then(r => r.json()).then(d => { if (d && d.ip) clientIP = d.ip; })
+        .catch(() => {
+          fetch('https://ipapi.co/json/').then(r => r.json()).then(d => { if (d && d.ip) clientIP = d.ip; })
+          .catch(() => { clientIP = 'Không xác định'; });
+        });
+    })();
+
+    const chatEl = document.getElementById('chat-container');
+
+    function updateProgress(step) {
+      const map = {
+        1: { label: 'Bước 1/4: Vấn đề sức khỏe', pct: '25%' },
+        2: { label: 'Bước 2/4: Sản phẩm quan tâm', pct: '50%' },
+        3: { label: 'Bước 3/4: Vấn đề mong muốn', pct: '75%' },
+        4: { label: 'Bước 4/4: Nhận tư vấn & báo giá', pct: '100%' },
+      };
+      const info = map[step] || map[1];
+      document.getElementById('progress-label').textContent = info.label;
+      document.getElementById('progress-percent').textContent = info.pct;
+      document.getElementById('progress-bar').style.width = info.pct;
+    }
+
+    function appendBotMessage(htmlContent) {
+      const wrap = document.createElement('div');
+      wrap.className = 'flex items-start gap-2.5 msg-enter';
+      wrap.innerHTML = `
+        <div class="w-7 h-7 rounded-full bg-brand-700 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-1 shadow-sm">
+          TV
+        </div>
+        <div class="max-w-[88%] bg-white border border-slate-200/90 rounded-2xl rounded-tl-sm px-4 py-3 text-[13.5px] leading-relaxed text-slate-800 shadow-sm">
+          ${htmlContent}
+        </div>
+      `;
+      chatEl.appendChild(wrap);
+      scrollToLatest(wrap);
+      return wrap;
+    }
+
+    function appendUserMessage(text) {
+      const wrap = document.createElement('div');
+      wrap.className = 'flex justify-end msg-enter';
+      wrap.innerHTML = `
+        <div class="max-w-[82%] bg-brand-700 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-[13.5px] font-medium leading-relaxed shadow-sm">
+          ${escapeHTML(text)}
+        </div>
+      `;
+      chatEl.appendChild(wrap);
+      scrollToLatest(wrap);
+    }
+
+    function showTypingThen(callback, delay = 420) {
+      const typing = document.createElement('div');
+      typing.className = 'flex items-start gap-2.5 msg-enter';
+      typing.innerHTML = `
+        <div class="w-7 h-7 rounded-full bg-brand-700 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-1">TV</div>
+        <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1.5 shadow-sm">
+          <span class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></span>
+          <span class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></span>
+          <span class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></span>
+        </div>
+      `;
+      chatEl.appendChild(typing);
+      scrollToLatest(typing);
+
+      setTimeout(() => {
+        typing.remove();
+        callback();
+      }, delay);
+    }
+
+    function scrollToLatest(el) {
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 60);
+    }
+
+    // BƯỚC 1: KHAI THÁC VẤN ĐỀ SỨC KHỎE (LƯNG, CỔ, VAI GÁY, CỘT SỐNG)
+    function renderStep1() {
+      updateProgress(1);
+      appendBotMessage(`
+        <p>Chào Bác! Để tư vấn máy phù hợp, an toàn và hiệu quả nhất, hiện Bác đang gặp vấn đề khó chịu ở vùng nào ạ? <span class="text-slate-500 text-xs">(Có thể chọn nhiều vùng)</span></p>
+      `);
+
+      const actionBox = document.createElement('div');
+      actionBox.id = 'step1-box';
+      actionBox.className = 'pl-9 space-y-2.5 msg-enter';
+
+      const chipsHtml = HEALTH_ISSUES.map(item => `
+        <button type="button" data-issue="${escapeHTML(item.label)}" onclick="toggleIssueChip(this)"
+          class="issue-chip w-full text-left flex items-center gap-2.5 px-3.5 py-3 rounded-xl border border-slate-200 bg-white active:scale-[0.99] text-[13px] font-medium text-slate-700 shadow-xs transition">
+          <span class="text-base shrink-0">${item.icon}</span>
+          <span class="flex-1 leading-snug">${escapeHTML(item.label)}</span>
+        </button>
+      `).join('');
+
+      actionBox.innerHTML = `
+        <div class="flex flex-col gap-2">${chipsHtml}</div>
+        <div>
+          <button type="button" id="btn-step1-next" disabled onclick="confirmStep1()"
+            class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-extrabold shadow-sm transition">
+            Tiếp tục chọn sản phẩm →
+          </button>
+        </div>
+      `;
+      chatEl.appendChild(actionBox);
+    }
+
+    function toggleIssueChip(btn) {
+      const label = btn.getAttribute('data-issue');
+      const idx = state.issues.indexOf(label);
+      if (idx === -1) {
+        state.issues.push(label);
+        btn.classList.add('border-brand-600', 'bg-brand-50', 'text-brand-800', 'font-bold', 'ring-1', 'ring-brand-500');
+        btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+      } else {
+        state.issues.splice(idx, 1);
+        btn.classList.remove('border-brand-600', 'bg-brand-50', 'text-brand-800', 'font-bold', 'ring-1', 'ring-brand-500');
+        btn.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+      }
+      document.getElementById('btn-step1-next').disabled = state.issues.length === 0;
+    }
+
+    function confirmStep1() {
+      if (state.issues.length === 0) return;
+      const box = document.getElementById('step1-box');
+      if (box) box.remove();
+      appendUserMessage('Vấn đề đang gặp: ' + state.issues.join(', '));
+      state.step = 2;
+      showTypingThen(renderStep2);
+    }
+
+    // BƯỚC 2: KHAI THÁC SẢN PHẨM MUỐN TƯ VẤN
+    function renderStep2() {
+      updateProgress(2);
+      appendBotMessage(`
+        <p>Dạ đã ghi nhận tình trạng <strong>${escapeHTML(state.issues.join(', '))}</strong>.</p>
+        <p class="mt-1.5">Hiện Bác đang muốn tìm hiểu dòng sản phẩm nào dưới đây để tư vấn chi tiết ạ?</p>
+      `);
+
+      const actionBox = document.createElement('div');
+      actionBox.id = 'step2-box';
+      actionBox.className = 'pl-9 grid grid-cols-1 gap-2 msg-enter';
+
+      actionBox.innerHTML = PRODUCT_OPTIONS.map(p => `
+        <button type="button" onclick="selectProduct('${escapeAttr(p.label)}')"
+          class="text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-brand-600 hover:bg-brand-50/60 transition shadow-xs group">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-xs sm:text-[13px] text-slate-900 group-hover:text-brand-800">${escapeHTML(p.label)}</span>
+            <span class="text-brand-600 text-xs font-bold shrink-0">Chọn →</span>
+          </div>
+          <p class="text-[11.5px] text-slate-500 mt-0.5">${escapeHTML(p.desc)}</p>
+        </button>
+      `).join('');
+
+      chatEl.appendChild(actionBox);
+      scrollToLatest(actionBox);
+    }
+
+    function selectProduct(productLabel) {
+      const box = document.getElementById('step2-box');
+      if (box) box.remove();
+      state.product = productLabel;
+      appendUserMessage('Sản phẩm quan tâm: ' + productLabel);
+      state.step = 3;
+      showTypingThen(renderStep3);
+    }
+
+    // BƯỚC 3: KHAI THÁC VẤN ĐỀ MONG MUỐN (LOẠI MÁY & VÙNG TẬP TRUNG KÉO GIÃN)
+    function renderStep3() {
+      updateProgress(3);
+      appendBotMessage(`
+        <p>Dạ rất rõ ạ! Để tư vấn sát nhất với nhu cầu sử dụng, Bác cho chuyên viên biết thêm <strong>2 mong muốn</strong> dưới đây nhé:</p>
+      `);
+
+      const actionBox = document.createElement('div');
+      actionBox.id = 'step3-box';
+      actionBox.className = 'pl-9 space-y-3.5 msg-enter';
+
+      const machineHtml = MACHINE_TYPE_OPTIONS.map(m => `
+        <button type="button" data-machine="${escapeHTML(m.label)}" onclick="selectMachineType(this)"
+          class="machine-chip text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-brand-600 text-xs sm:text-[13px] shadow-xs transition">
+          <div class="font-bold text-slate-900">${escapeHTML(m.label)}</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">${escapeHTML(m.desc)}</div>
+        </button>
+      `).join('');
+
+      const focusHtml = FOCUS_AREA_OPTIONS.map(f => `
+        <button type="button" data-focus="${escapeHTML(f.label)}" onclick="toggleFocusArea(this)"
+          class="focus-chip w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-700 shadow-xs transition">
+          <span>${f.icon}</span>
+          <span>${escapeHTML(f.label)}</span>
+        </button>
+      `).join('');
+
+      actionBox.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-2xl p-3 space-y-3 shadow-xs">
+          <div>
+            <p class="text-xs font-bold text-[#193C6B] mb-2">1. Bác thích dùng loại máy nào?</p>
+            <div class="grid grid-cols-1 gap-2">${machineHtml}</div>
+          </div>
+          <div class="pt-2 border-t border-slate-100">
+            <p class="text-xs font-bold text-[#193C6B] mb-2">2. Phần tập trung muốn kéo giãn: <span class="font-normal text-slate-500">(Chọn 1 hoặc nhiều)</span></p>
+            <div class="grid grid-cols-2 gap-2">${focusHtml}</div>
+          </div>
+        </div>
+        <div>
+          <button type="button" id="btn-step3-next" disabled onclick="confirmStep3()"
+            class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-extrabold shadow-sm transition">
+            Xác nhận mong muốn →
+          </button>
+        </div>
+      `;
+
+      chatEl.appendChild(actionBox);
+      scrollToLatest(actionBox);
+    }
+
+    function selectMachineType(btn) {
+      state.machineType = btn.getAttribute('data-machine');
+      document.querySelectorAll('.machine-chip').forEach(el => {
+        el.classList.remove('border-brand-600', 'bg-brand-50', 'ring-1', 'ring-brand-500');
+        el.classList.add('border-slate-200', 'bg-white');
+      });
+      btn.classList.add('border-brand-600', 'bg-brand-50', 'ring-1', 'ring-brand-500');
+      btn.classList.remove('border-slate-200', 'bg-white');
+      updateStep3Button();
+    }
+
+    function toggleFocusArea(btn) {
+      const label = btn.getAttribute('data-focus');
+      const idx = state.focusAreas.indexOf(label);
+      if (idx === -1) {
+        state.focusAreas.push(label);
+        btn.classList.add('border-brand-600', 'bg-brand-50', 'text-brand-800', 'ring-1', 'ring-brand-500');
+        btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+      } else {
+        state.focusAreas.splice(idx, 1);
+        btn.classList.remove('border-brand-600', 'bg-brand-50', 'text-brand-800', 'ring-1', 'ring-brand-500');
+        btn.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+      }
+      updateStep3Button();
+    }
+
+    function updateStep3Button() {
+      const nextBtn = document.getElementById('btn-step3-next');
+      if (nextBtn) {
+        nextBtn.disabled = !(state.machineType && state.focusAreas.length > 0);
+      }
+    }
+
+    function confirmStep3() {
+      if (!state.machineType || state.focusAreas.length === 0) return;
+      const box = document.getElementById('step3-box');
+      if (box) box.remove();
+      appendUserMessage(`Mong muốn: ${state.machineType} • Tập trung kéo giãn: ${state.focusAreas.join(', ')}`);
+      state.step = 4;
+      showTypingThen(renderStep4);
+    }
+
+    // BƯỚC 4: TÓM TẮT NHU CẦU & FORM XIN SĐT/ZALO TƯ VẤN
+    function renderStep4() {
+      updateProgress(4);
+      const wrap = appendBotMessage(`
+        <p>Tuyệt vời! Đã tổng hợp xong hồ sơ nhu cầu của Bác:</p>
+        <div class="my-2.5 p-3 rounded-xl bg-brand-50 border border-brand-200 text-xs space-y-1.5 text-slate-800">
+          <div><span class="font-bold text-brand-900">• Vấn đề sức khỏe:</span> ${escapeHTML(state.issues.join(', '))}</div>
+          <div><span class="font-bold text-brand-900">• Sản phẩm quan tâm:</span> ${escapeHTML(state.product)}</div>
+          <div><span class="font-bold text-brand-900">• Loại máy mong muốn:</span> ${escapeHTML(state.machineType)}</div>
+          <div><span class="font-bold text-brand-900">• Tập trung kéo giãn:</span> ${escapeHTML(state.focusAreas.join(', '))}</div>
+        </div>
+        <p class="mb-3">Bác để lại <strong>Tên &amp; SĐT (hoặc Zalo)</strong> bên dưới để chuyên viên gửi video hướng dẫn thực tế, so sánh 2–3 mẫu máy phù hợp nhất và báo giá ưu đãi nhé!</p>
+
+        <form id="consult-form" onsubmit="handleConsultSubmit(event)" class="space-y-2.5 pt-1 border-t border-slate-100">
+          <div>
+            <label for="cust-name" class="block text-[11.5px] font-bold text-slate-700 mb-1">Tên hoặc cách xưng hô của Bác *</label>
+            <input type="text" id="cust-name" required placeholder="VD: Bác Hùng / Cô Hương"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-brand-500">
+          </div>
+          <div>
+            <label for="cust-phone" class="block text-[11.5px] font-bold text-slate-700 mb-1">Số điện thoại / Zalo nhận tư vấn *</label>
+            <input type="tel" id="cust-phone" required pattern="[0-9]{9,11}" placeholder="VD: 0988123456"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-brand-500">
+          </div>
+          <div>
+            <label for="cust-note" class="block text-[11.5px] font-semibold text-slate-600 mb-1">Ghi chú thêm (không bắt buộc)</label>
+            <input type="text" id="cust-note" value="${escapeHTML(state.interestedModel ? 'Quan tâm mẫu: ' + state.interestedModel : '')}" placeholder="VD: Cần tư vấn vào buổi tối, nặng 65kg..."
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-base focus:outline-none focus:ring-2 focus:ring-brand-500">
+          </div>
+          <button type="submit" id="btn-submit-consult"
+            class="w-full py-3.5 rounded-xl font-extrabold text-white text-sm bg-gradient-to-r from-brand-600 to-brand-800 hover:from-brand-700 hover:to-brand-900 shadow-md shadow-brand-600/25 active:scale-[0.99] transition">
+            NHẬN TƯ VẤN &amp; BÁO GIÁ NGAY
+          </button>
+        </form>
+      `);
+      scrollToLatest(wrap);
+    }
+
+    function handleConsultSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit-consult');
+      const originalText = btn.innerHTML;
+
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const userNote = document.getElementById('cust-note').value.trim();
+      const submitTime = new Date().toLocaleString('vi-VN', { hour12: false });
+
+      const issuesStr = state.issues.join(', ');
+      const focusStr = state.focusAreas.join(', ');
+      const productCombined = `${state.product} | ${state.machineType}`;
+      const noteCombined = `Vấn đề SK: ${issuesStr} | Tập trung: ${focusStr}` + (userNote ? ` | Ghi chú: ${userNote}` : '');
+
+      btn.disabled = true;
+      btn.textContent = 'Đang gửi hồ sơ tới chuyên viên...';
+
+      const leadRecord = {
+        time: submitTime,
+        name,
+        phone,
+        issues: issuesStr,
+        product: state.product,
+        machineType: state.machineType,
+        focusAreas: focusStr,
+        note: userNote,
+        ip: clientIP
+      };
+
+      // 1. Lưu dự phòng LocalStorage (xem lại qua phím F2)
+      saveLeadLocally(leadRecord);
+
+      // 2. Bắn thông báo 0.1s về Telegram
+      const tgToken = getConfig('TELEGRAM_BOT_TOKEN');
+      const tgChatId = getConfig('TELEGRAM_CHAT_ID');
+      if (tgToken && tgChatId) {
+        const tgText =
+          `🩺 <b>KHÁCH HÀNG CẦN TƯ VẤN MÁY KÉO GIÃN!</b>\n` +
+          `━━━━━━━━━━━━━━━━━━━━\n` +
+          `👤 <b>Khách hàng:</b> ${escapeHTML(name)}\n` +
+          `📞 <b>SĐT / Zalo:</b> ${escapeHTML(phone)}\n` +
+          `🩹 <b>Vấn đề sức khỏe:</b> ${escapeHTML(issuesStr)}\n` +
+          `📦 <b>Phân khúc quan tâm:</b> ${escapeHTML(state.product)}\n` +
+          `⚙️ <b>Loại máy mong muốn:</b> ${escapeHTML(state.machineType)}\n` +
+          `🎯 <b>Tập trung kéo giãn:</b> ${escapeHTML(focusStr)}\n` +
+          `📝 <b>Ghi chú thêm:</b> ${escapeHTML(userNote || 'Không có')}\n` +
+          `🌐 <b>Địa chỉ IP:</b> ${escapeHTML(clientIP)}\n` +
+          `⏰ <b>Thời gian:</b> ${escapeHTML(submitTime)}\n` +
+          `━━━━━━━━━━━━━━━━━━━━\n` +
+          `⚡ <i>Chuyên viên gọi tư vấn đúng nhu cầu ngay!</i>`;
+
+        fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: tgChatId, text: tgText, parse_mode: 'HTML' })
+        }).catch(err => console.warn('Telegram error:', err));
+      }
+
+      // 3. Đổ dữ liệu 7 cột chuẩn về Google Sheet
+      const gsheetUrl = getConfig('GOOGLE_SHEET_WEBAPP_URL');
+      if (gsheetUrl && gsheetUrl.startsWith('http')) {
+        const params = new URLSearchParams();
+        params.append('time', submitTime);
+        params.append('name', name);
+        params.append('phone', phone);
+        params.append('address', 'Tư vấn Online');
+        params.append('product', productCombined);
+        params.append('note', noteCombined);
+        params.append('ip', clientIP);
+
+        fetch(gsheetUrl, { method: 'POST', body: params, mode: 'no-cors' })
+          .catch(err => console.warn('Google Sheet error:', err));
+      }
+
+      // 4. Bắn sự kiện Meta Pixel
+      try {
+        if (typeof fbq === 'function') {
+          fbq('track', 'Lead', {
+            content_name: state.product,
+            content_category: issuesStr,
+            machine_type: state.machineType,
+            focus_areas: focusStr
+          });
+          fbq('track', 'CompleteRegistration', { status: true });
+        }
+      } catch (err) {}
+
+      // 5. Hiển thị Modal xác nhận
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+        document.getElementById('modal-cust-name').textContent = name;
+        document.getElementById('modal-cust-phone').textContent = phone;
+        document.getElementById('modal-summary').innerHTML = `
+          <div><strong>• Vấn đề:</strong> ${escapeHTML(issuesStr)}</div>
+          <div><strong>• Phân khúc:</strong> ${escapeHTML(state.product)}</div>
+          <div><strong>• Loại máy:</strong> ${escapeHTML(state.machineType)}</div>
+          <div><strong>• Tập trung kéo giãn:</strong> ${escapeHTML(focusStr)}</div>
+        `;
+        document.getElementById('success-modal').classList.remove('hidden');
+        document.getElementById('consult-form').reset();
+      }, 350);
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('success-modal').classList.add('hidden');
+    }
+
+    let productsModalRendered = false;
+
+    function renderProductsModal() {
+      if (productsModalRendered) return;
+      const grid = document.getElementById('products-grid');
+      if (!grid) return;
+
+      grid.innerHTML = HOT_2027_MACHINES.map((m) => `
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
+          <div class="bg-[#eeeeee] relative aspect-square w-full overflow-hidden rounded-t-xl">
+            <video autoplay muted loop playsinline preload="auto" style="${m.flipX ? 'transform: scaleX(-1);' : ''}" class="w-full h-full object-contain">
+              <source src="${encodeURI(m.video)}" type="video/mp4">
+            </video>
+            <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md text-[9px] font-extrabold shadow-xs ${m.badgeClass}">
+              ${escapeHTML(m.badge)}
+            </span>
+            <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md text-[9px] font-black bg-rose-600 text-white shadow-xs">
+              ${escapeHTML(m.discount)}
+            </span>
+          </div>
+          <div class="p-2.5 flex-1 flex flex-col justify-between gap-2 bg-white rounded-b-xl">
+            <div class="space-y-1">
+              <h4 class="font-extrabold text-[11.5px] text-[#193C6B] leading-snug">${escapeHTML(m.name)}</h4>
+              <div class="flex flex-wrap items-baseline gap-1.5">
+                <span class="text-[13px] font-black text-rose-600 leading-none">${escapeHTML(m.salePrice)}</span>
+                <span class="text-[10px] font-semibold text-slate-400 line-through leading-none">${escapeHTML(m.originalPrice)}</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              ${m.orderUrl
+                ? `<a href="${escapeAttr(m.orderUrl)}" target="_blank" rel="noopener"
+                    class="py-2 rounded-lg bg-rose-600 active:bg-rose-700 text-white font-extrabold text-[10px] whitespace-nowrap text-center transition">
+                    XEM CHI TIẾT
+                  </a>`
+                : `<button type="button" onclick="openQuickOrder('${escapeAttr(m.name)}', '${escapeAttr(m.salePrice)}')"
+                    class="py-2 rounded-lg bg-rose-600 active:bg-rose-700 text-white font-extrabold text-[10px] whitespace-nowrap transition">
+                    XEM CHI TIẾT
+                  </button>`
+              }
+              <button type="button" onclick="pickModelFromModal('${escapeAttr(m.name)} (${escapeAttr(m.salePrice)})')"
+                class="py-2 rounded-lg bg-[#193C6B] active:bg-[#132e54] text-white font-bold text-[10.5px] whitespace-nowrap transition">
+                Tư vấn
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      productsModalRendered = true;
+    }
+
+    function playAllModalVideos() {
+      document.querySelectorAll('#products-grid video').forEach(v => {
+        v.muted = true;
+        const p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      });
+    }
+
+    function stopAllModalVideos() {
+      document.querySelectorAll('#products-grid video').forEach(v => {
+        if (!v.paused) v.pause();
+      });
+    }
+
+    function openProductsModal() {
+      if (DEFAULT_CONFIG.CATALOG_URL && DEFAULT_CONFIG.CATALOG_URL.startsWith('http')) {
+        window.open(DEFAULT_CONFIG.CATALOG_URL, '_blank', 'noopener');
+        return;
+      }
+      renderProductsModal();
+      document.body.style.overflow = 'hidden';
+      document.getElementById('products-modal').classList.remove('hidden');
+      playAllModalVideos();
+    }
+
+    function closeProductsModal() {
+      stopAllModalVideos();
+      document.body.style.overflow = '';
+      document.getElementById('products-modal').classList.add('hidden');
+    }
+
+    let selectedQuickOrder = { name: '', price: '' };
+
+    function openQuickOrder(modelName, salePrice) {
+      selectedQuickOrder = { name: modelName, price: salePrice };
+      closeProductsModal();
+      document.getElementById('qo-model-name').textContent = modelName;
+      document.getElementById('qo-model-price').textContent = salePrice;
+      document.body.style.overflow = 'hidden';
+      document.getElementById('quick-order-modal').classList.remove('hidden');
+    }
+
+    function closeQuickOrderModal() {
+      document.body.style.overflow = '';
+      document.getElementById('quick-order-modal').classList.add('hidden');
+    }
+
+    function handleQuickOrderSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit-qo');
+      const originalText = btn.innerHTML;
+
+      const name = document.getElementById('qo-name').value.trim();
+      const phone = document.getElementById('qo-phone').value.trim();
+      const address = document.getElementById('qo-address').value.trim();
+      const submitTime = new Date().toLocaleString('vi-VN', { hour12: false });
+      const productText = `${selectedQuickOrder.name} (${selectedQuickOrder.price})`;
+
+      btn.disabled = true;
+      btn.textContent = 'Đang gửi đơn hàng...';
+
+      saveLeadLocally({
+        time: submitTime,
+        name,
+        phone,
+        issues: 'Đặt mua trực tiếp từ danh sách máy',
+        product: productText,
+        machineType: 'Đặt hàng nhanh',
+        focusAreas: address,
+        note: 'Địa chỉ: ' + address,
+        ip: clientIP
+      });
+
+      const tgToken = getConfig('TELEGRAM_BOT_TOKEN');
+      const tgChatId = getConfig('TELEGRAM_CHAT_ID');
+      if (tgToken && tgChatId) {
+        const tgText =
+          `🔔 <b>ĐƠN ĐẶT HÀNG MÁY KÉO GIÃN MỚI!</b>\n` +
+          `━━━━━━━━━━━━━━━━━━━━\n` +
+          `👤 <b>Khách hàng:</b> ${escapeHTML(name)}\n` +
+          `📞 <b>SĐT:</b> ${escapeHTML(phone)}\n` +
+          `📦 <b>Sản phẩm:</b> ${escapeHTML(productText)}\n` +
+          `🏠 <b>Địa chỉ:</b> ${escapeHTML(address)}\n` +
+          `🌐 <b>Địa chỉ IP:</b> ${escapeHTML(clientIP)}\n` +
+          `⏰ <b>Thời gian:</b> ${escapeHTML(submitTime)}\n` +
+          `━━━━━━━━━━━━━━━━━━━━\n` +
+          `⚡ <i>Gọi xác nhận đơn và hẹn lắp đặt tại nhà ngay!</i>`;
+
+        fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: tgChatId, text: tgText, parse_mode: 'HTML' })
+        }).catch(err => console.warn('Telegram error:', err));
+      }
+
+      const gsheetUrl = getConfig('GOOGLE_SHEET_WEBAPP_URL');
+      if (gsheetUrl && gsheetUrl.startsWith('http')) {
+        const params = new URLSearchParams();
+        params.append('time', submitTime);
+        params.append('name', name);
+        params.append('phone', phone);
+        params.append('address', address);
+        params.append('product', productText);
+        params.append('note', 'Đặt hàng nhanh từ popup 6 máy');
+        params.append('ip', clientIP);
+
+        fetch(gsheetUrl, { method: 'POST', body: params, mode: 'no-cors' })
+          .catch(err => console.warn('Google Sheet error:', err));
+      }
+
+      try {
+        if (typeof fbq === 'function') {
+          fbq('track', 'CompleteRegistration', { content_name: productText, currency: 'VND', status: true });
+          fbq('track', 'Lead', { content_name: productText, currency: 'VND' });
+        }
+      } catch (err) {}
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+        closeQuickOrderModal();
+        document.getElementById('quick-order-form').reset();
+        document.getElementById('modal-cust-name').textContent = name;
+        document.getElementById('modal-cust-phone').textContent = phone;
+        document.getElementById('modal-summary').innerHTML = `
+          <div><strong>• Sản phẩm đặt mua:</strong> ${escapeHTML(productText)}</div>
+          <div><strong>• Địa chỉ nhận:</strong> ${escapeHTML(address)}</div>
+        `;
+        document.getElementById('success-modal').classList.remove('hidden');
+      }, 350);
+    }
+
+    function pickModelFromModal(modelName) {
+      state.interestedModel = modelName;
+      closeProductsModal();
+      const noteInput = document.getElementById('cust-note');
+      if (noteInput) {
+        noteInput.value = 'Quan tâm mẫu: ' + modelName;
+        noteInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function resetChat() {
+      state.step = 1;
+      state.issues = [];
+      state.product = '';
+      state.machineType = '';
+      state.focusAreas = [];
+      state.interestedModel = '';
+      chatEl.innerHTML = '';
+      renderStep1();
+    }
+
+    // =========================================================================
+    // HỆ THỐNG LƯU TRỮ & ADMIN BÍ MẬT (PHÍM F2)
+    // =========================================================================
+    function getSavedLeads() {
+      try {
+        return JSON.parse(localStorage.getItem('keogian_leads') || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLeadLocally(record) {
+      const list = getSavedLeads();
+      list.unshift(record);
+      localStorage.setItem('keogian_leads', JSON.stringify(list));
+    }
+
+    function renderAdminModal() {
+      document.getElementById('cfg-tg-token').value = getConfig('TELEGRAM_BOT_TOKEN');
+      document.getElementById('cfg-tg-chatid').value = getConfig('TELEGRAM_CHAT_ID');
+      document.getElementById('cfg-gsheet-url').value = getConfig('GOOGLE_SHEET_WEBAPP_URL');
+      document.getElementById('cfg-fb-pixel').value = localStorage.getItem('cfg_fb_pixel_id') || '';
+
+      const leads = getSavedLeads();
+      document.getElementById('lead-count').textContent = leads.length;
+      const listEl = document.getElementById('admin-lead-list');
+
+      if (leads.length === 0) {
+        listEl.innerHTML = '<p class="p-4 text-center text-slate-400">Chưa có khách hàng nào gửi yêu cầu trên trình duyệt này.</p>';
+        return;
+      }
+
+      listEl.innerHTML = leads.map(l => `
+        <div class="p-3 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-900">${escapeHTML(l.name)} — <span class="text-brand-700">${escapeHTML(l.phone)}</span></span>
+            <span class="text-[11px] text-slate-400">${escapeHTML(l.time)}</span>
+          </div>
+          <div class="text-[11.5px] text-slate-600">
+            <strong>Vấn đề:</strong> ${escapeHTML(l.issues)} | <strong>Phân khúc:</strong> ${escapeHTML(l.product)} | <strong>Loại máy:</strong> ${escapeHTML(l.machineType || l.budget || '')} | <strong>Tập trung:</strong> ${escapeHTML(l.focusAreas || '')}
+          </div>
+          ${l.note ? `<div class="text-[11px] text-slate-500">Ghi chú: ${escapeHTML(l.note)}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function toggleAdminModal(show) {
+      const modal = document.getElementById('admin-modal');
+      if (show) {
+        renderAdminModal();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function saveAdminConfig() {
+      localStorage.setItem('cfg_TELEGRAM_BOT_TOKEN', document.getElementById('cfg-tg-token').value.trim());
+      localStorage.setItem('cfg_TELEGRAM_CHAT_ID', document.getElementById('cfg-tg-chatid').value.trim());
+      localStorage.setItem('cfg_GOOGLE_SHEET_WEBAPP_URL', document.getElementById('cfg-gsheet-url').value.trim());
+      localStorage.setItem('cfg_fb_pixel_id', document.getElementById('cfg-fb-pixel').value.trim());
+      alert('Đã lưu cấu hình! Tải lại trang nếu bạn vừa cập nhật Meta Pixel ID.');
+    }
+
+    function exportLeadsCSV() {
+      const leads = getSavedLeads();
+      if (!leads.length) {
+        alert('Chưa có dữ liệu để xuất.');
+        return;
+      }
+      const headers = ['Thoi Gian', 'Ho Ten', 'So Dien Thoai', 'Van De Suc Khoe', 'Phan Khuc San Pham', 'Loai May', 'Phan Tap Trung Keo Gian', 'Ghi Chu', 'IP'];
+      const rows = leads.map(l => [
+        l.time, l.name, "'" + l.phone, l.issues, l.product, l.machineType || l.budget || '', l.focusAreas || '', l.note || '', l.ip || ''
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+
+      const csvContent = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `khach_tu_van_keo_gian_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearLeads() {
+      if (confirm('Xóa toàn bộ lịch sử lead tạm trên trình duyệt này?')) {
+        localStorage.removeItem('keogian_leads');
+        renderAdminModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'F2') {
+        e.preventDefault();
+        const modal = document.getElementById('admin-modal');
+        toggleAdminModal(modal.classList.contains('hidden'));
+      }
+    });
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    // Khởi động hội thoại khi tải trang
+    renderStep1();
+  </script>
+</body>
+</html>
