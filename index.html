@@ -123,29 +123,29 @@
     }
   </script>
 </head>
-<body class="bg-slate-200 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+<body class="bg-[#EAE4D7] text-slate-800 antialiased selection:bg-[#193C6B] selection:text-amber-200">
 
-  <!-- MAIN CONTAINER (Mobile-Only App Shell 430px) -->
-  <div class="max-w-[430px] mx-auto min-h-[100dvh] flex flex-col bg-white shadow-2xl border-x border-slate-200/80 pb-20">
+  <!-- MAIN CONTAINER (Mobile-Only Luxury Tet App Shell 430px) -->
+  <div class="max-w-[430px] mx-auto min-h-[100dvh] flex flex-col bg-[#FFFDF9] shadow-2xl border-x border-[#D4AF37]/30 pb-20">
 
-    <!-- STICKY HEADER: GỌN GÀNG TRÊN MOBILE -->
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <!-- STICKY HEADER: SANG TRỌNG & KHÔNG KHÍ TẾT -->
+    <header class="sticky top-0 z-30 bg-[#FFFDF9]/95 backdrop-blur border-b border-[#D4AF37]/35 shadow-xs">
       <div class="px-3 py-2 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0 flex-1">
           <div class="relative shrink-0">
-            <div class="w-9 h-9 rounded-full bg-[#193C6B] text-white flex items-center justify-center shadow-xs">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#193C6B] to-[#0d213d] text-amber-300 flex items-center justify-center ring-2 ring-[#D4AF37]/80 shadow-sm">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
               </svg>
             </div>
-            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-[#FFFDF9] rounded-full"></span>
           </div>
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1.5">
-              <h1 class="font-bold text-[13px] text-slate-900 leading-tight truncate">Chuyên Viên Tư Vấn Máy Kéo Giãn</h1>
-              <span class="shrink-0 whitespace-nowrap inline-flex items-center px-1.5 py-0.5 rounded text-[9.5px] font-extrabold bg-brand-50 text-[#193C6B] border border-brand-200">1-1</span>
+              <h1 class="font-extrabold text-[13px] text-[#193C6B] leading-tight truncate">Chuyên Viên Tư Vấn Máy Kéo Giãn</h1>
+              <span class="shrink-0 whitespace-nowrap inline-flex items-center px-1.5 py-0.5 rounded text-[9.5px] font-extrabold bg-[#FAF0D7] text-[#8C6210] border border-[#D4AF37]/50">VIP 1-1</span>
             </div>
-            <p class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1 mt-0.5 whitespace-nowrap">
+            <p class="text-[11px] text-emerald-700 font-semibold flex items-center gap-1 mt-0.5 whitespace-nowrap">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping shrink-0"></span>
               <span class="truncate">Đang trực tuyến • Hỗ trợ chọn máy phù hợp</span>
             </p>
@@ -153,7 +153,7 @@
         </div>
 
         <button type="button" onclick="resetChat()" title="Bắt đầu lại cuộc trò chuyện"
-          class="text-[11px] font-bold text-slate-600 hover:text-brand-700 bg-slate-100 active:bg-brand-50 px-2.5 py-1.5 rounded-lg transition shrink-0 whitespace-nowrap">
+          class="text-[11px] font-bold text-[#193C6B] bg-[#FAF0D7] active:bg-[#F3E1B2] border border-[#D4AF37]/40 px-2.5 py-1.5 rounded-lg transition shrink-0 whitespace-nowrap">
           Làm lại
         </button>
       </div>
@@ -162,74 +162,87 @@
       <div class="px-3 pb-2">
         <div class="flex items-center justify-between text-[10.5px] font-semibold text-slate-500 mb-1">
           <span id="progress-label">Bước 1/4: Tình trạng sức khỏe</span>
-          <span id="progress-percent" class="text-brand-700 font-bold">25%</span>
+          <span id="progress-percent" class="text-[#193C6B] font-extrabold">25%</span>
         </div>
-        <div class="w-full h-1 bg-slate-100 rounded-full overflow-hidden">
-          <div id="progress-bar" class="h-full bg-gradient-to-r from-brand-500 to-brand-700 rounded-full transition-all duration-500" style="width: 25%"></div>
+        <div class="w-full h-1.5 bg-[#EFE6D2] rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-[#D4AF37] via-[#E5B84B] to-[#193C6B] rounded-full transition-all duration-500" style="width: 25%"></div>
         </div>
       </div>
 
-      <!-- BANNER NỔI BẬT ĐỊNH HƯỚNG (GHIM CÙNG ĐẦU TRANG) -->
-      <div class="relative overflow-hidden banner-shimmer bg-gradient-to-r from-[#193C6B] via-[#25579b] to-[#193C6B] px-3 py-2 text-center shadow-sm">
-        <div class="relative z-10 flex items-center justify-center gap-1.5 text-[11.5px] text-white font-extrabold tracking-wide">
-          <span class="inline-flex h-2 w-2 rounded-full bg-amber-300 animate-ping shrink-0"></span>
-          <span class="text-amber-300">★</span>
-          <span>ĐẶT LỊCH TƯ VẤN MÁY KÉO GIÃN CHÍNH HÃNG</span>
-          <span class="text-amber-300">★</span>
+      <!-- BANNER TẾT SANG TRỌNG (GHIM CÙNG ĐẦU TRANG) -->
+      <div class="relative overflow-hidden banner-shimmer bg-gradient-to-r from-[#8E111B] via-[#B91C1C] to-[#8E111B] border-t border-[#D4AF37]/60 border-b-2 border-b-[#D4AF37] px-3 py-2 text-center shadow-sm">
+        <div class="relative z-10 flex items-center justify-center gap-1.5 text-[11px] text-amber-100 font-extrabold tracking-wide">
+          <svg class="w-3.5 h-3.5 text-[#FDE047] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.5c1.3 0 2.3 1.4 2.1 2.8.8-1 2.4-1.3 3.4-.3 1 1 .7 2.6-.3 3.4 1.4-.2 2.8.8 2.8 2.1s-1.4 2.3-2.8 2.1c1 .8 1.3 2.4.3 3.4-1 1-2.6.7-3.4-.3.2 1.4-.8 2.8-2.1 2.8s-2.3-1.4-2.1-2.8c-.8 1-2.4 1.3-3.4.3-1-1-.7-2.6.3-3.4-1.4.2-2.8-.8-2.8-2.1s1.4-2.3 2.8-2.1c-1-.8-1.3-2.4-.3-3.4 1-1 2.6-.7 3.4.3-.2-1.4.8-2.8 2.1-2.8z"/>
+            <circle cx="12" cy="10.5" r="2" fill="#991B1B"/>
+          </svg>
+          <span class="text-white">ĐẶT LỊCH TƯ VẤN MÁY KÉO GIÃN CHÍNH HÃNG</span>
+          <svg class="w-3.5 h-3.5 text-[#FDE047] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.5c1.3 0 2.3 1.4 2.1 2.8.8-1 2.4-1.3 3.4-.3 1 1 .7 2.6-.3 3.4 1.4-.2 2.8.8 2.8 2.1s-1.4 2.3-2.8 2.1c1 .8 1.3 2.4.3 3.4-1 1-2.6.7-3.4-.3.2 1.4-.8 2.8-2.1 2.8s-2.3-1.4-2.1-2.8c-.8 1-2.4 1.3-3.4.3-1-1-.7-2.6.3-3.4-1.4.2-2.8-.8-2.8-2.1s1.4-2.3 2.8-2.1c-1-.8-1.3-2.4-.3-3.4 1-1 2.6-.7 3.4.3-.2-1.4.8-2.8 2.1-2.8z"/>
+            <circle cx="12" cy="10.5" r="2" fill="#991B1B"/>
+          </svg>
         </div>
       </div>
     </header>
 
-    <!-- KHU VỰC HỘI THOẠI (CHAT AREA) -->
-    <section id="chat-container" class="flex-1 px-3 py-3.5 space-y-3.5 bg-slate-50/70">
+    <!-- KHU VỰC HỘI THOẠI (CHAT AREA - NỀN LỤA ẤM SANG TRỌNG) -->
+    <section id="chat-container" class="flex-1 px-3 py-3.5 space-y-3.5 bg-gradient-to-b from-[#FAF5EB] via-[#FCF9F2] to-[#FFFDF9]">
       <!-- Tin nhắn và câu hỏi sẽ được render động tại đây -->
     </section>
 
     <!-- KHỐI CỦNG CỐ NIỀM TIN BÊN DƯỚI KHUNG CHAT -->
-    <section class="bg-white border-t border-slate-200 px-3 py-5 space-y-5">
-      <!-- Chính sách mua hàng Rowanto (Nổi bật + Chuyển động) -->
-      <div class="rounded-2xl bg-gradient-to-b from-[#193C6B]/[0.07] via-[#eef3f9]/60 to-white border-2 border-[#193C6B]/25 p-3 shadow-md">
-        <div class="text-center mb-3">
-          <span class="inline-block bg-[#193C6B] text-amber-300 text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full mb-1 shadow-xs">
-            Quyền lợi đặc biệt
+    <section class="bg-[#FFFDF9] border-t border-[#D4AF37]/30 px-3 py-5 space-y-5">
+      <!-- Chính sách mua hàng Rowanto (Thẻ VIP Hoàng Kim + Không khí Tết) -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#193C6B] via-[#132e54] to-[#0b1b33] border-2 border-[#D4AF37]/80 p-3.5 shadow-xl">
+        <svg class="absolute -top-3 -left-3 w-16 h-16 text-[#FDE047]/15 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.5c1.3 0 2.3 1.4 2.1 2.8.8-1 2.4-1.3 3.4-.3 1 1 .7 2.6-.3 3.4 1.4-.2 2.8.8 2.8 2.1s-1.4 2.3-2.8 2.1c1 .8 1.3 2.4.3 3.4-1 1-2.6.7-3.4-.3.2 1.4-.8 2.8-2.1 2.8s-2.3-1.4-2.1-2.8c-.8 1-2.4 1.3-3.4.3-1-1-.7-2.6.3-3.4-1.4.2-2.8-.8-2.8-2.1s1.4-2.3 2.8-2.1c-1-.8-1.3-2.4-.3-3.4 1-1 2.6-.7 3.4.3-.2-1.4.8-2.8 2.1-2.8z"/>
+        </svg>
+        <svg class="absolute -top-3 -right-3 w-16 h-16 text-[#FDE047]/15 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.5c1.3 0 2.3 1.4 2.1 2.8.8-1 2.4-1.3 3.4-.3 1 1 .7 2.6-.3 3.4 1.4-.2 2.8.8 2.8 2.1s-1.4 2.3-2.8 2.1c1 .8 1.3 2.4.3 3.4-1 1-2.6.7-3.4-.3.2 1.4-.8 2.8-2.1 2.8s-2.3-1.4-2.1-2.8c-.8 1-2.4 1.3-3.4.3-1-1-.7-2.6.3-3.4-1.4.2-2.8-.8-2.8-2.1s1.4-2.3 2.8-2.1c-1-.8-1.3-2.4-.3-3.4 1-1 2.6-.7 3.4.3-.2-1.4.8-2.8 2.1-2.8z"/>
+        </svg>
+
+        <div class="relative text-center mb-3">
+          <span class="inline-block bg-gradient-to-r from-[#FDE68A] via-[#D4AF37] to-[#F59E0B] text-[#132e54] text-[9.5px] font-black uppercase tracking-widest px-3 py-0.5 rounded-full mb-1.5 shadow-sm">
+            ✦ ĐẶC QUYỀN TRI ÂN TẾT 2027 ✦
           </span>
-          <h2 class="text-xs font-black uppercase tracking-wide text-[#193C6B] leading-snug">
+          <h2 class="text-xs font-black uppercase tracking-wide text-white leading-snug">
             CHÍNH SÁCH MUA MÁY KÉO GIÃN CỘT SỐNG ROWANTO
           </h2>
+          <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mx-auto mt-1.5"></div>
         </div>
 
-        <div class="grid grid-cols-3 gap-1.5 text-center">
-          <div class="policy-card policy-card-1 p-2 rounded-xl bg-white border-2 border-[#193C6B]/20 flex flex-col items-center justify-start">
-            <div class="policy-icon w-9 h-9 mb-1.5 rounded-full bg-[#193C6B] text-white flex items-center justify-center shadow-sm">
+        <div class="relative grid grid-cols-3 gap-1.5 text-center">
+          <div class="policy-card policy-card-1 p-2 rounded-xl bg-[#FFFDF9] border border-[#D4AF37]/60 flex flex-col items-center justify-start">
+            <div class="policy-icon w-9 h-9 mb-1.5 rounded-full bg-gradient-to-br from-[#193C6B] to-[#0d213d] text-[#FDE047] ring-2 ring-[#D4AF37]/60 flex items-center justify-center shadow-sm">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
             <p class="text-[10.5px] font-extrabold text-[#193C6B] leading-tight">Bảo hành chính hãng 24 tháng</p>
           </div>
 
-          <div class="policy-card policy-card-2 p-2 rounded-xl bg-white border-2 border-[#193C6B]/20 flex flex-col items-center justify-start">
-            <div class="policy-icon w-9 h-9 mb-1.5 rounded-full bg-[#193C6B] text-white flex items-center justify-center shadow-sm">
+          <div class="policy-card policy-card-2 p-2 rounded-xl bg-[#FFFDF9] border border-[#D4AF37]/60 flex flex-col items-center justify-start">
+            <div class="policy-icon w-9 h-9 mb-1.5 rounded-full bg-gradient-to-br from-[#193C6B] to-[#0d213d] text-[#FDE047] ring-2 ring-[#D4AF37]/60 flex items-center justify-center shadow-sm">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
             </div>
             <p class="text-[10.5px] font-extrabold text-[#193C6B] leading-tight">TƯ VẤN + LẮP ĐẶT TẠI NHÀ</p>
           </div>
 
-          <div class="relative policy-card policy-card-3 p-2 rounded-xl bg-gradient-to-b from-amber-50 to-white border-2 border-amber-400 flex flex-col items-center justify-start">
-            <span class="absolute -top-2 right-1 bg-rose-600 text-white text-[8.5px] font-black uppercase px-1.5 py-0.5 rounded-full shadow-xs animate-bounce">
-              HOT
+          <div class="relative policy-card policy-card-3 p-2 rounded-xl bg-gradient-to-b from-[#FFF7E6] to-[#FFFDF9] border-2 border-[#D4AF37] flex flex-col items-center justify-start">
+            <span class="absolute -top-2 right-1 bg-gradient-to-r from-[#B91C1C] to-[#DC2626] text-amber-200 text-[8.5px] font-black uppercase px-1.5 py-0.5 rounded-full shadow-xs border border-amber-300 animate-bounce">
+              LÌ XÌ
             </span>
-            <div class="policy-icon w-9 h-9 mb-1.5 rounded-full bg-gradient-to-br from-amber-500 to-rose-600 text-white flex items-center justify-center shadow-sm">
+            <div class="policy-icon w-9 h-9 mb-1.5 rounded-full bg-gradient-to-br from-[#991B1B] to-[#DC2626] text-[#FDE047] ring-2 ring-[#D4AF37] flex items-center justify-center shadow-sm">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
             </div>
             <p class="text-[10.5px] font-extrabold text-[#193C6B] leading-tight">
-              ƯU ĐÃI MUA SẢN PHẨM CHỈ VỚI <span class="text-rose-600 font-black">5.000đ</span>
+              ƯU ĐÃI MUA SẢN PHẨM CHỈ VỚI <span class="text-[#B91C1C] font-black">5.000đ</span>
             </p>
           </div>
         </div>
 
-        <!-- Nút Xem Các Dòng Máy Kéo Giãn Cột Sống -->
-        <div class="mt-3 text-center">
+        <!-- Nút Vàng Kim CTA Xem Các Dòng Máy -->
+        <div class="relative mt-3.5 text-center">
           <button type="button" onclick="openProductsModal()"
-            class="relative overflow-hidden banner-shimmer w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#193C6B] via-[#25579b] to-[#193C6B] text-white text-xs font-extrabold tracking-wide shadow-md shadow-[#193C6B]/25 active:scale-[0.98] transition">
+            class="relative overflow-hidden banner-shimmer w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#F5D076] via-[#D4AF37] to-[#F5D076] text-[#132e54] text-xs font-black tracking-wide shadow-lg shadow-black/25 active:scale-[0.98] transition">
             <span>XEM CÁC DÒNG MÁY KÉO GIÃN CỘT SỐNG</span>
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
           </button>
@@ -238,45 +251,48 @@
 
       <!-- Phản hồi khách hàng thực tế -->
       <div class="space-y-2.5">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Khách hàng đã được tư vấn &amp; sử dụng</h3>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#193C6B] flex items-center gap-1.5">
+          <span class="text-[#D4AF37]">✦</span>
+          <span>Khách hàng đã được tư vấn &amp; sử dụng</span>
+        </h3>
         <div class="space-y-2.5">
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs space-y-1">
+          <div class="p-3.5 rounded-xl bg-[#FAF5EB] border border-[#E6D5A9] text-xs space-y-1 shadow-xs">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-slate-900">Chú Minh (56 tuổi, Hà Nội)</span>
-              <span class="text-amber-500 font-bold">★★★★★</span>
+              <span class="font-bold text-[#193C6B]">Chú Minh (56 tuổi, Hà Nội)</span>
+              <span class="text-[#D4AF37] font-bold tracking-wider">★★★★★</span>
             </div>
             <p class="text-slate-600 leading-relaxed">"Tôi bị thoát vị L4-L5, lúc đầu định mua đại cái đai rẻ nhưng bạn tư vấn hỏi kỹ cân nặng với ngân sách tầm 4 triệu nên khuyên lấy ghế kéo cơ. Dùng 2 tuần nay sáng dậy đỡ ê lưng hẳn."</p>
           </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs space-y-1">
+          <div class="p-3.5 rounded-xl bg-[#FAF5EB] border border-[#E6D5A9] text-xs space-y-1 shadow-xs">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-slate-900">Chị Thảo (34 tuổi, TP.HCM)</span>
-              <span class="text-amber-500 font-bold">★★★★★</span>
+              <span class="font-bold text-[#193C6B]">Chị Thảo (34 tuổi, TP.HCM)</span>
+              <span class="text-[#D4AF37] font-bold tracking-wider">★★★★★</span>
             </div>
             <p class="text-slate-600 leading-relaxed">"Làm văn phòng đau cổ vai gáy tê xuống tay. Nhắn trên web xong 2 phút có bạn gọi gửi video mẫu đai kéo cổ hơn 1 triệu, hướng dẫn cách kéo nhẹ đúng tư thế rất tận tình."</p>
           </div>
         </div>
       </div>
 
-      <footer class="pt-2 border-t border-slate-100 text-center text-[11px] text-slate-400">
-        © 2026 Trung Tâm Tư Vấn Thiết Bị Kéo Giãn Cột Sống Tại Nhà • Bảo mật thông tin khách hàng 100%
+      <footer class="pt-2 border-t border-[#E6D5A9]/60 text-center text-[11px] text-slate-400">
+        © 2027 Rowanto • Trung Tâm Tư Vấn Thiết Bị Kéo Giãn Cột Sống Chính Hãng
       </footer>
     </section>
   </div>
 
-  <!-- THANH GHIM DƯỚI CHÂN TRANG (2 NÚT HÀNH ĐỘNG NHANH) -->
-  <nav aria-label="Thanh hành động nhanh" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-2.5 py-2 shadow-[0_-4px_16px_rgba(15,23,42,0.1)]">
+  <!-- THANH GHIM DƯỚI CHÂN TRANG (ĐỎ TẾT & XANH HOÀNG GIA + VÀNG KIM) -->
+  <nav aria-label="Thanh hành động nhanh" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 bg-[#FFFDF9]/95 backdrop-blur border-t-2 border-[#D4AF37]/60 px-2.5 py-2 shadow-[0_-6px_20px_rgba(25,60,107,0.14)]">
     <div class="grid grid-cols-2 gap-2">
       <a href="tel:0977159662"
-        class="flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl bg-emerald-600 active:bg-emerald-700 text-white shadow-sm transition">
-        <svg class="w-4 h-4 shrink-0 animate-pulse" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        class="flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl bg-gradient-to-r from-[#991B1B] to-[#C81E1E] active:from-[#7F1D1D] active:to-[#991B1B] text-white shadow-sm border border-[#D4AF37]/40 transition">
+        <svg class="w-4 h-4 shrink-0 text-[#FDE047] animate-pulse" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
         </svg>
         <span class="text-xs font-extrabold whitespace-nowrap">Xem máy ở cửa hàng</span>
       </a>
 
       <button type="button" onclick="openProductsModal()"
-        class="relative overflow-hidden banner-shimmer flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl bg-gradient-to-r from-[#193C6B] to-[#25579b] active:from-[#132e54] active:to-[#193C6B] text-white shadow-sm transition">
-        <svg class="w-4 h-4 shrink-0 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        class="relative overflow-hidden banner-shimmer flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl bg-gradient-to-r from-[#193C6B] to-[#25579b] active:from-[#132e54] active:to-[#193C6B] text-white shadow-sm border border-[#D4AF37]/50 transition">
+        <svg class="w-4 h-4 shrink-0 text-[#FDE047]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
         </svg>
         <span class="text-xs font-extrabold whitespace-nowrap">Xem các dòng máy</span>
@@ -285,15 +301,15 @@
   </nav>
 
   <!-- BOTTOM SHEET POPUP: TOP 6 MÁY KÉO GIÃN HOT NHẤT 2027 (TỐI ƯU MOBILE) -->
-  <div id="products-modal" onclick="if(event.target===this) closeProductsModal()" class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-end justify-center hidden">
-    <div class="bg-white w-full max-w-[430px] h-[91dvh] rounded-t-3xl flex flex-col shadow-2xl overflow-hidden msg-enter">
+  <div id="products-modal" onclick="if(event.target===this) closeProductsModal()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 flex items-end justify-center hidden">
+    <div class="bg-[#FFFDF9] w-full max-w-[430px] h-[91dvh] rounded-t-3xl flex flex-col shadow-2xl border-t-2 border-[#D4AF37] overflow-hidden msg-enter">
       <!-- Tay kéo & Header -->
-      <div class="shrink-0 bg-gradient-to-r from-[#193C6B] via-[#25579b] to-[#193C6B] text-white px-4 pt-2 pb-3">
-        <div class="w-10 h-1 bg-white/35 rounded-full mx-auto mb-2.5"></div>
+      <div class="shrink-0 bg-gradient-to-r from-[#193C6B] via-[#132e54] to-[#193C6B] text-white px-4 pt-2 pb-3 border-b-2 border-[#D4AF37]">
+        <div class="w-10 h-1 bg-[#D4AF37]/60 rounded-full mx-auto mb-2.5"></div>
         <div class="flex items-center justify-between gap-2">
           <div>
             <div class="flex items-center gap-1.5">
-              <span class="bg-amber-400 text-[#193C6B] text-[9.5px] font-black uppercase px-2 py-0.5 rounded-full">HOT 2027</span>
+              <span class="bg-gradient-to-r from-[#FDE68A] to-[#D4AF37] text-[#132e54] text-[9.5px] font-black uppercase px-2 py-0.5 rounded-full">XUÂN 2027</span>
               <h3 class="font-extrabold text-[13.5px]">6 MÁY KÉO GIÃN ROWANTO</h3>
             </div>
             <p class="text-[11px] text-amber-200 font-medium mt-0.5">Chạm để chọn mẫu Bác muốn tư vấn</p>
@@ -306,16 +322,16 @@
       </div>
 
       <!-- Lưới 2 cột trong vùng cuộn độc lập để không bao giờ bị cắt nội dung dưới thẻ -->
-      <div class="flex-1 min-h-0 overflow-y-auto p-2.5 bg-slate-100">
+      <div class="flex-1 min-h-0 overflow-y-auto p-2.5 bg-[#FAF5EB]">
         <div id="products-grid" class="grid grid-cols-2 gap-2.5">
           <!-- 6 dòng máy + video được render từ HOT_2027_MACHINES -->
         </div>
       </div>
 
       <!-- Thanh hành động nhanh thuận tiện ngón cái -->
-      <div class="shrink-0 p-2.5 bg-white border-t border-slate-200">
+      <div class="shrink-0 p-2.5 bg-[#FFFDF9] border-t border-[#D4AF37]/40">
         <button type="button" onclick="closeProductsModal(); window.scrollTo({ top: 0, behavior: 'smooth' });"
-          class="w-full py-2.5 rounded-xl bg-[#193C6B] active:bg-[#132e54] text-white font-extrabold text-xs tracking-wide shadow-sm transition">
+          class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#193C6B] to-[#25579b] active:from-[#132e54] active:to-[#193C6B] text-amber-200 font-extrabold text-xs tracking-wide shadow-sm border border-[#D4AF37]/50 transition">
           TƯ VẪN CỤ THỂ HƠN
         </button>
       </div>
@@ -597,10 +613,10 @@
       const wrap = document.createElement('div');
       wrap.className = 'flex items-start gap-2.5 msg-enter';
       wrap.innerHTML = `
-        <div class="w-7 h-7 rounded-full bg-brand-700 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-1 shadow-sm">
+        <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#193C6B] to-[#0d213d] text-amber-300 ring-1 ring-[#D4AF37]/70 flex items-center justify-center text-[10px] font-extrabold shrink-0 mt-1 shadow-sm">
           TV
         </div>
-        <div class="max-w-[88%] bg-white border border-slate-200/90 rounded-2xl rounded-tl-sm px-4 py-3 text-[13.5px] leading-relaxed text-slate-800 shadow-sm">
+        <div class="max-w-[88%] bg-white border border-[#E6D5A9] rounded-2xl rounded-tl-sm px-4 py-3 text-[13.5px] leading-relaxed text-slate-800 shadow-sm">
           ${htmlContent}
         </div>
       `;
@@ -613,7 +629,7 @@
       const wrap = document.createElement('div');
       wrap.className = 'flex justify-end msg-enter';
       wrap.innerHTML = `
-        <div class="max-w-[82%] bg-brand-700 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-[13.5px] font-medium leading-relaxed shadow-sm">
+        <div class="max-w-[82%] bg-gradient-to-r from-[#193C6B] to-[#132e54] text-white border border-[#D4AF37]/40 rounded-2xl rounded-tr-sm px-4 py-2.5 text-[13.5px] font-medium leading-relaxed shadow-sm">
           ${escapeHTML(text)}
         </div>
       `;
@@ -987,7 +1003,7 @@
       grid.innerHTML = HOT_2027_MACHINES.map((m) => `
         <div class="bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
           <div class="bg-[#eeeeee] relative aspect-square w-full overflow-hidden rounded-t-xl">
-            <video autoplay muted loop playsinline preload="auto" style="${m.flipX ? 'transform: scaleX(-1);' : ''}" class="w-full h-full object-contain">
+            <video autoplay muted loop playsinline preload="auto" onloadedmetadata="this.defaultPlaybackRate=2.0; this.playbackRate=2.0;" style="${m.flipX ? 'transform: scaleX(-1);' : ''}" class="w-full h-full object-contain">
               <source src="${encodeURI(m.video)}" type="video/mp4">
             </video>
             <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md text-[9px] font-extrabold shadow-xs ${m.badgeClass}">
@@ -1031,6 +1047,8 @@
     function playAllModalVideos() {
       document.querySelectorAll('#products-grid video').forEach(v => {
         v.muted = true;
+        v.defaultPlaybackRate = 2.0;
+        v.playbackRate = 2.0;
         const p = v.play();
         if (p && typeof p.catch === 'function') p.catch(() => {});
       });
