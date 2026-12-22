@@ -346,6 +346,17 @@
             class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-base focus:outline-none focus:ring-2 focus:ring-brand-500">
         </div>
         <div>
+          <label for="cust-budget" class="block text-[11.5px] font-bold text-slate-700 mb-1">Phân khúc giá mong muốn *</label>
+          <select id="cust-budget" required
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="Từ 1 triệu đến 2 triệu">Từ 1 triệu đến 2 triệu</option>
+            <option value="Từ 2 triệu đến 3 triệu">Từ 2 triệu đến 3 triệu</option>
+            <option value="Từ 3 triệu đến 4 triệu">Từ 3 triệu đến 4 triệu</option>
+            <option value="Trên 4 triệu (Dòng cao cấp)">Trên 4 triệu (Dòng cao cấp)</option>
+            <option value="Cần chuyên viên tư vấn thêm">Cần chuyên viên tư vấn thêm</option>
+          </select>
+        </div>
+        <div>
           <label for="cust-time" class="block text-[11.5px] font-bold text-slate-700 mb-1">Thời gian mong muốn nhận tư vấn *</label>
           <select id="cust-time" required
             class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
@@ -528,6 +539,28 @@
         video: 'video/web/Máy kéo giãn cơ lưng Rowanto D26 Signature.mp4'
       },
       {
+        name: 'Máy kéo giãn cổ lưng Rowanto LC01',
+        badge: 'Cổ & Lưng',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        tag: 'Kéo giãn kết hợp cổ & lưng',
+        originalPrice: '5.650.000đ',
+        salePrice: '4.550.000đ',
+        discount: '-19%',
+        orderUrl: 'https://lc01.rexin.vn/',
+        video: 'video/web/Máy kéo giãn cổ lưng Rowanto LC01.mp4'
+      },
+      {
+        name: 'Máy kéo giãn cơ lưng Rowanto D10 Plus',
+        badge: 'D10 Plus',
+        badgeClass: 'bg-slate-200 text-slate-800',
+        tag: 'Chuyên kéo giãn cơ lưng',
+        originalPrice: '3.225.000đ',
+        salePrice: '1.995.000đ',
+        discount: '-38%',
+        orderUrl: 'https://www.rexin.vn/upsale.d10',
+        video: 'video/web/Máy kéo giãn cơ lưng Rowanto D10 Plus.mp4'
+      },
+      {
         name: 'Máy kéo giãn cơ lưng Rowanto D26 Premium',
         badge: 'Premium',
         badgeClass: 'bg-amber-100 text-amber-800',
@@ -548,28 +581,6 @@
         discount: '-15%',
         orderUrl: 'https://www.rexin.vn/upsale.d12',
         video: 'video/web/Máy kéo giãn cơ lưng Rowanto D12 Pro.mp4'
-      },
-      {
-        name: 'Máy kéo giãn cổ lưng Rowanto LC01',
-        badge: 'Cổ & Lưng',
-        badgeClass: 'bg-emerald-100 text-emerald-800',
-        tag: 'Kéo giãn kết hợp cổ & lưng',
-        originalPrice: '5.650.000đ',
-        salePrice: '4.550.000đ',
-        discount: '-19%',
-        orderUrl: 'https://lc01.rexin.vn/',
-        video: 'video/web/Máy kéo giãn cổ lưng Rowanto LC01.mp4'
-      },
-      {
-        name: 'Máy kéo giãn cơ lưng Rowanto D10 Plus',
-        badge: 'D10 Plus',
-        badgeClass: 'bg-slate-200 text-slate-800',
-        tag: 'Chuyên kéo giãn cơ lưng',
-        originalPrice: '3.225.000đ',
-        salePrice: '2.350.000đ',
-        discount: '-27%',
-        orderUrl: 'https://www.rexin.vn/upsale.d10',
-        video: 'video/web/Máy kéo giãn cơ lưng Rowanto D10 Plus.mp4'
       }
     ];
 
@@ -596,12 +607,22 @@
       const box = document.getElementById('consult-selected-model-box');
       const textEl = document.getElementById('consult-selected-model-text');
       const noteEl = document.getElementById('cust-note');
+      const budgetEl = document.getElementById('cust-budget');
 
       if (state.interestedModel && box && textEl) {
         textEl.textContent = state.interestedModel;
         box.classList.remove('hidden');
         if (noteEl && (!noteEl.value.trim() || noteEl.value.startsWith('Quan tâm mẫu:'))) {
           noteEl.value = 'Quan tâm mẫu: ' + state.interestedModel;
+        }
+        if (budgetEl) {
+          if (state.interestedModel.includes('1.995.000')) {
+            budgetEl.value = 'Từ 1 triệu đến 2 triệu';
+          } else if (state.interestedModel.includes('3.950.000')) {
+            budgetEl.value = 'Từ 3 triệu đến 4 triệu';
+          } else if (/4\.\d{3}\.000/.test(state.interestedModel)) {
+            budgetEl.value = 'Trên 4 triệu (Dòng cao cấp)';
+          }
         }
       } else if (box) {
         box.classList.add('hidden');
@@ -736,13 +757,14 @@
 
       const name = document.getElementById('cust-name').value.trim();
       const phone = document.getElementById('cust-phone').value.trim();
+      const budget = document.getElementById('cust-budget').value;
       const consultTime = document.getElementById('cust-time').value;
       const userNote = document.getElementById('cust-note').value.trim();
       const submitTime = new Date().toLocaleString('vi-VN', { hour12: false });
 
       const productText = state.interestedModel || 'Tư vấn chọn máy kéo giãn Rowanto';
       const noteCombined =
-        `Hẹn tư vấn: ${consultTime}` +
+        `Phân khúc giá: ${budget} | Hẹn tư vấn: ${consultTime}` +
         (userNote ? ` | Ghi chú: ${userNote}` : '') +
         ` | Nguồn: tuvan.rexin.vn`;
 
@@ -755,6 +777,7 @@
         `👤 <b>Tên khách hàng:</b> ${escapeHTML(name)}\n` +
         `📞 <b>SĐT / Zalo:</b> ${escapeHTML(phone)}\n` +
         `📦 <b>Sản phẩm quan tâm:</b> ${escapeHTML(productText)}\n` +
+        `💰 <b>Phân khúc giá mong muốn:</b> ${escapeHTML(budget)}\n` +
         `🕒 <b>Thời gian muốn tư vấn:</b> ${escapeHTML(consultTime)}\n` +
         `📝 <b>Ghi chú thêm:</b> ${escapeHTML(userNote || 'Không có')}\n` +
         `🌐 <b>Địa chỉ IP:</b> ${escapeHTML(clientIP)}\n` +
@@ -768,10 +791,11 @@
             time: submitTime,
             name,
             phone,
+            budget,
             consultTime,
             issues: 'Đăng ký tư vấn từ popup',
             product: productText,
-            machineType: 'Tư vấn nhanh',
+            machineType: budget,
             focusAreas: '',
             note: userNote,
             ip: clientIP
@@ -790,6 +814,7 @@
 
         trackPixelSubmissionOnce(phone, {
           content_name: productText,
+          content_category: budget,
           currency: 'VND'
         });
 
@@ -798,6 +823,7 @@
         document.getElementById('modal-cust-phone').textContent = phone;
         document.getElementById('modal-summary').innerHTML = `
           <div><strong>• Sản phẩm quan tâm:</strong> ${escapeHTML(productText)}</div>
+          <div><strong>• Phân khúc giá mong muốn:</strong> ${escapeHTML(budget)}</div>
           <div><strong>• Thời gian hẹn tư vấn:</strong> ${escapeHTML(consultTime)}</div>
           ${userNote ? `<div><strong>• Ghi chú:</strong> ${escapeHTML(userNote)}</div>` : ''}
         `;
