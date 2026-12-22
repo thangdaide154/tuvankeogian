@@ -104,6 +104,37 @@
     .policy-icon {
       animation: iconPulseSoft 2.4s ease-in-out infinite;
     }
+
+    /* Hiệu ứng chữ ánh kim trôi & phát sáng sang trọng */
+    @keyframes goldTextFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 220% 50%; }
+    }
+    .gold-text-shimmer {
+      background: linear-gradient(100deg, #ffffff 0%, #fde68a 25%, #d4af37 45%, #fffbeb 55%, #f59e0b 75%, #ffffff 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldTextFlow 3.6s linear infinite;
+      filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.35));
+    }
+
+    @keyframes subtitleFadeSlide {
+      0%, 100% { opacity: 0.85; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-1.5px); text-shadow: 0 0 10px rgba(253, 224, 71, 0.45); }
+    }
+    .subtitle-glow {
+      animation: subtitleFadeSlide 2.6s ease-in-out infinite;
+    }
+
+    @keyframes badgeSpark {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(253, 224, 71, 0.45); }
+      50% { box-shadow: 0 0 14px 2px rgba(253, 224, 71, 0.6); }
+    }
+    .tet-badge-glow {
+      animation: badgeSpark 2.4s ease-in-out infinite;
+    }
   </style>
 
   <!-- Meta Pixel Code (Cấu hình mặc định hoặc qua F2 Admin) -->
@@ -173,15 +204,38 @@
 
     <!-- PHẦN ĐẦU TRANG: TOP 6 MÁY KÉO GIÃN CỘT SỐNG ROWANTO HOT NHẤT 2027 -->
     <section id="products-section" class="flex-1 bg-gradient-to-b from-[#FAF5EB] via-[#FCF9F2] to-[#FFFDF9]">
-      <div class="bg-gradient-to-r from-[#193C6B] via-[#132e54] to-[#193C6B] text-white px-3.5 py-3 border-b-2 border-[#D4AF37]">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="bg-gradient-to-r from-[#FDE68A] to-[#D4AF37] text-[#132e54] text-[9.5px] font-black uppercase px-2 py-0.5 rounded-full">XUÂN 2027</span>
-              <h2 class="font-extrabold text-[13.5px] tracking-wide">6 MÁY KÉO GIÃN ROWANTO</h2>
-            </div>
-            <p class="text-[11px] text-amber-200 font-medium mt-0.5">Xem video thực tế &amp; chạm chọn mẫu Bác muốn tư vấn</p>
+      <div class="relative overflow-hidden bg-gradient-to-br from-[#193C6B] via-[#11294b] to-[#0a1930] text-white px-3.5 py-3.5 border-b-2 border-[#D4AF37] text-center shadow-md">
+        <!-- Họa tiết hoa mai chìm sang trọng -->
+        <svg class="absolute -top-3 -left-3 w-14 h-14 text-[#FDE047]/15 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.5c1.3 0 2.3 1.4 2.1 2.8.8-1 2.4-1.3 3.4-.3 1 1 .7 2.6-.3 3.4 1.4-.2 2.8.8 2.8 2.1s-1.4 2.3-2.8 2.1c1 .8 1.3 2.4.3 3.4-1 1-2.6.7-3.4-.3.2 1.4-.8 2.8-2.1 2.8s-2.3-1.4-2.1-2.8c-.8 1-2.4 1.3-3.4.3-1-1-.7-2.6.3-3.4-1.4.2-2.8-.8-2.8-2.1s1.4-2.3 2.8-2.1c-1-.8-1.3-2.4-.3-3.4 1-1 2.6-.7 3.4.3-.2-1.4.8-2.8 2.1-2.8z"/>
+        </svg>
+        <svg class="absolute -bottom-3 -right-3 w-14 h-14 text-[#FDE047]/15 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.5c1.3 0 2.3 1.4 2.1 2.8.8-1 2.4-1.3 3.4-.3 1 1 .7 2.6-.3 3.4 1.4-.2 2.8.8 2.8 2.1s-1.4 2.3-2.8 2.1c1 .8 1.3 2.4.3 3.4-1 1-2.6.7-3.4-.3.2 1.4-.8 2.8-2.1 2.8s-2.3-1.4-2.1-2.8c-.8 1-2.4 1.3-3.4.3-1-1-.7-2.6.3-3.4-1.4.2-2.8-.8-2.8-2.1s1.4-2.3 2.8-2.1c-1-.8-1.3-2.4-.3-3.4 1-1 2.6-.7 3.4.3-.2-1.4.8-2.8 2.1-2.8z"/>
+        </svg>
+        <!-- Hào quang vàng trung tâm -->
+        <div class="pointer-events-none absolute inset-x-10 top-1/2 -translate-y-1/2 h-12 bg-[#D4AF37]/15 blur-xl rounded-full"></div>
+
+        <div class="relative z-10 flex flex-col items-center">
+          <span class="tet-badge-glow inline-flex items-center gap-1 bg-gradient-to-r from-[#FDE68A] via-[#D4AF37] to-[#FDE68A] text-[#132e54] text-[9.5px] font-black uppercase tracking-widest px-3 py-0.5 rounded-full border border-[#FFFBEB]/70 mb-1.5">
+            <span>✦</span>
+            <span>XUÂN 2027 • CHÍNH HÃNG</span>
+            <span>✦</span>
+          </span>
+
+          <h2 class="gold-text-shimmer font-black text-[17px] leading-tight tracking-wider uppercase">
+            TOP 6 MÁY KÉO GIÃN ROWANTO
+          </h2>
+
+          <div class="flex items-center justify-center gap-2 w-40 my-1.5">
+            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#D4AF37]"></span>
+            <span class="text-[#FDE047] text-[10px] leading-none">❖</span>
+            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#D4AF37]"></span>
           </div>
+
+          <p class="subtitle-glow text-[11.5px] text-amber-100 font-semibold flex items-center justify-center gap-1">
+            <span>Xem video thực tế &amp; chạm chọn mẫu Bác muốn tư vấn</span>
+            <span class="inline-block text-[#FDE047] animate-bounce">▾</span>
+          </p>
         </div>
       </div>
 
