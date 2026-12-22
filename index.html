@@ -120,12 +120,18 @@
       filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.35));
     }
 
-    @keyframes subtitleFadeSlide {
-      0%, 100% { opacity: 0.85; transform: translateY(0); }
-      50% { opacity: 1; transform: translateY(-1.5px); text-shadow: 0 0 10px rgba(253, 224, 71, 0.45); }
+    @keyframes hashtagWiggle {
+      0%, 55%, 100% { transform: rotate(0deg) scale(1); }
+      62% { transform: rotate(-4deg) scale(1.06); }
+      70% { transform: rotate(4deg) scale(1.06); }
+      78% { transform: rotate(-3deg) scale(1.04); }
+      86% { transform: rotate(2.5deg) scale(1.02); }
+      93% { transform: rotate(-1.5deg) scale(1); }
     }
-    .subtitle-glow {
-      animation: subtitleFadeSlide 2.6s ease-in-out infinite;
+    .hashtag-wiggle {
+      display: inline-block;
+      transform-origin: center center;
+      animation: hashtagWiggle 2.2s ease-in-out infinite;
     }
 
     @keyframes badgeSpark {
@@ -225,17 +231,6 @@
           <h2 class="gold-text-shimmer font-black text-[17px] leading-tight tracking-wider uppercase">
             TOP 6 MÁY KÉO GIÃN ROWANTO
           </h2>
-
-          <div class="flex items-center justify-center gap-2 w-40 my-1.5">
-            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#D4AF37]"></span>
-            <span class="text-[#FDE047] text-[10px] leading-none">❖</span>
-            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#D4AF37]"></span>
-          </div>
-
-          <p class="subtitle-glow text-[11.5px] text-amber-100 font-semibold flex items-center justify-center gap-1">
-            <span>Xem video thực tế &amp; chạm chọn mẫu Bác muốn tư vấn</span>
-            <span class="inline-block text-[#FDE047] animate-bounce">▾</span>
-          </p>
         </div>
       </div>
 
@@ -574,6 +569,8 @@
         name: 'Máy kéo giãn cơ lưng Rowanto D11 Max Ultra 2027',
         badge: 'HOT 2027',
         badgeClass: 'bg-rose-600 text-white',
+        hashtag: '#Siêu tiết kiệm',
+        hashtagClass: 'bg-gradient-to-r from-[#B91C1C] to-[#DC2626] text-amber-100 border-[#FDE047]/80',
         tag: 'Chuyên kéo giãn cơ lưng',
         originalPrice: '4.950.000đ',
         salePrice: '3.950.000đ',
@@ -585,6 +582,8 @@
         name: 'Máy kéo giãn cơ lưng Rowanto D26 Signature',
         badge: 'Signature',
         badgeClass: 'bg-[#193C6B] text-amber-300',
+        hashtag: '#Giải pháp toàn diện',
+        hashtagClass: 'bg-gradient-to-r from-[#193C6B] to-[#25579b] text-[#FDE047] border-[#D4AF37]',
         tag: 'Chuyên kéo giãn cơ lưng',
         originalPrice: '6.250.000đ',
         salePrice: '4.950.000đ',
@@ -596,6 +595,8 @@
         name: 'Máy kéo giãn cổ lưng Rowanto LC01',
         badge: 'Cổ & Lưng',
         badgeClass: 'bg-emerald-100 text-emerald-800',
+        hashtag: '#Thế hệ chuyên sâu',
+        hashtagClass: 'bg-gradient-to-r from-emerald-700 to-emerald-600 text-white border-amber-300/80',
         tag: 'Kéo giãn kết hợp cổ & lưng',
         originalPrice: '5.650.000đ',
         salePrice: '4.550.000đ',
@@ -604,9 +605,11 @@
         video: 'video/web/Máy kéo giãn cổ lưng Rowanto LC01.mp4'
       },
       {
-        name: 'Máy kéo giãn cơ lưng Rowanto D10 Plus',
+        name: 'Máy kéo giãn cơ lưng Rowanto D10 Plus (kéo cơ)',
         badge: 'D10 Plus',
         badgeClass: 'bg-slate-200 text-slate-800',
+        hashtag: '#Siêu rẻ',
+        hashtagClass: 'bg-gradient-to-r from-amber-500 to-yellow-400 text-[#132e54] border-white/80',
         tag: 'Chuyên kéo giãn cơ lưng',
         originalPrice: '3.225.000đ',
         salePrice: '1.995.000đ',
@@ -910,6 +913,11 @@
             <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md text-[9px] font-black bg-rose-600 text-white shadow-xs">
               ${escapeHTML(m.discount)}
             </span>
+            ${m.hashtag ? `
+              <span class="hashtag-wiggle absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded-full text-[9px] font-black tracking-tight border shadow-md ${m.hashtagClass || 'bg-[#193C6B] text-amber-200 border-[#D4AF37]'}">
+                ${escapeHTML(m.hashtag)}
+              </span>
+            ` : ''}
           </div>
           <div class="p-2.5 flex-1 flex flex-col justify-between gap-2 bg-white">
             <div class="space-y-1">
