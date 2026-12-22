@@ -888,9 +888,112 @@
       scrollToLatest(wrap);
     }
 
-    function handleConsultSubmit(e) {
+    const trackedPhonesMemory = new Set();
+
+    function normalizePhone(phone) {
+      return String(phone || '').replace(/\D+/g, '');
+    }
+
+    function hasTrackedPhone(phoneKey) {
+      if (!phoneKey) return false;
+      if (trackedPhonesMemory.has(phoneKey)) return true;
+      try {
+        const stored = JSON.parse(sessionStorage.getItem('tuvan_tracked_phones') || '[]');
+        return Array.isArray(stored) && stored.includes(phoneKey);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function markPhoneTracked(phoneKey) {
+      if (!phoneKey) return;
+      trackedPhonesMemory.add(phoneKey);
+      try {
+        const stored = JSON.parse(sessionStorage.getItem('tuvan_tracked_phones') || '[]');
+        const next = Array.isArray(stored) ? stored : [];
+        if (!next.includes(phoneKey)) {
+          next.push(phoneKey);
+          sessionStorage.setItem('tuvan_tracked_phones', JSON.stringify(next.slice(-20)));
+        }
+      } catch (e) {}
+    }
+
+    function createPixelEventId(phoneKey) {
+      return `tvkg_${phoneKey || 'lead'}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function trackPixelSubmissionOnce(phone, pixelPayload) {
+      const phoneKey = normalizePhone(phone);
+      if (hasTrackedPhone(phoneKey)) return false;
+
+      try {
+        if (typeof fbq === 'function') {
+          const eventID = createPixelEventId(phoneKey);
+          fbq('track', 'Lead', pixelPayload, { eventID: `${eventID}_lead` });
+          fbq('track', 'CompleteRegistration', {
+            content_name: pixelPayload.content_name,
+            currency: 'VND',
+            status: true
+          }, { eventID });
+          fbq('trackCustom', 'TuVanKeoGian_Complete', pixelPayload, { eventID: `${eventID}_custom` });
+        }
+        markPhoneTracked(phoneKey);
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function dispatchLeadDelivery({ leadRecord, tgText, sheetPayload }) {
+      saveLeadLocally(leadRecord);
+
+      const requests = [];
+      const tgToken = getConfig('TELEGRAM_BOT_TOKEN');
+      const tgChatId = getConfig('TELEGRAM_CHAT_ID');
+      if (tgToken && tgChatId) {
+        requests.push(
+          fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: tgChatId, text: tgText, parse_mode: 'HTML' }),
+            keepalive: true
+          }).catch(err => console.warn('Telegram error:', err))
+        );
+      }
+
+      const gsheetUrl = getConfig('GOOGLE_SHEET_WEBAPP_URL');
+      if (gsheetUrl && gsheetUrl.startsWith('http')) {
+        const params = new URLSearchParams();
+        params.append('time', sheetPayload.time);
+        params.append('name', sheetPayload.name);
+        params.append('phone', sheetPayload.phone);
+        params.append('address', sheetPayload.address);
+        params.append('product', sheetPayload.product);
+        params.append('note', sheetPayload.note);
+        params.append('ip', sheetPayload.ip);
+
+        requests.push(
+          fetch(gsheetUrl, {
+            method: 'POST',
+            body: params,
+            mode: 'no-cors',
+            keepalive: true
+          }).catch(err => console.warn('Google Sheet error:', err))
+        );
+      }
+
+      if (requests.length > 0) {
+        await Promise.race([
+          Promise.allSettled(requests),
+          new Promise(resolve => setTimeout(resolve, 3500))
+        ]);
+      }
+    }
+
+    async function handleConsultSubmit(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-submit-consult');
+      if (!btn || btn.disabled) return;
       const originalText = btn.innerHTML;
 
       const name = document.getElementById('cust-name').value.trim();
@@ -902,87 +1005,63 @@
       const issuesStr = state.issues.join(', ');
       const focusStr = state.focusAreas.join(', ');
       const productCombined = `${state.product} | ${state.machineType}`;
-      const noteCombined = `Vấn đề SK: ${issuesStr} | Tập trung: ${focusStr} | Hẹn tư vấn: ${consultTime}` + (userNote ? ` | Ghi chú: ${userNote}` : '');
+      const noteCombined =
+        `Vấn đề SK: ${issuesStr} | Tập trung: ${focusStr} | Hẹn tư vấn: ${consultTime}` +
+        (userNote ? ` | Ghi chú: ${userNote}` : '') +
+        ` | Nguồn: tuvan.rexin.vn`;
 
       btn.disabled = true;
       btn.textContent = 'Đang gửi hồ sơ tới chuyên viên...';
 
-      const leadRecord = {
-        time: submitTime,
-        name,
-        phone,
-        consultTime,
-        issues: issuesStr,
-        product: state.product,
-        machineType: state.machineType,
-        focusAreas: focusStr,
-        note: userNote,
-        ip: clientIP
-      };
+      const tgText =
+        `🩺 <b>KHÁCH HÀNG CẦN TƯ VẤN MÁY KÉO GIÃN!</b>\n` +
+        `━━━━━━━━━━━━━━━━━━━━\n` +
+        `👤 <b>Tên khách hàng:</b> ${escapeHTML(name)}\n` +
+        `📞 <b>SĐT / Zalo:</b> ${escapeHTML(phone)}\n` +
+        `🕒 <b>Thời gian muốn tư vấn:</b> ${escapeHTML(consultTime)}\n` +
+        `🩹 <b>Vấn đề sức khỏe:</b> ${escapeHTML(issuesStr)}\n` +
+        `📦 <b>Phân khúc quan tâm:</b> ${escapeHTML(state.product)}\n` +
+        `⚙️ <b>Loại máy mong muốn:</b> ${escapeHTML(state.machineType)}\n` +
+        `🎯 <b>Tập trung kéo giãn:</b> ${escapeHTML(focusStr)}\n` +
+        `📝 <b>Ghi chú thêm:</b> ${escapeHTML(userNote || 'Không có')}\n` +
+        `🌐 <b>Địa chỉ IP:</b> ${escapeHTML(clientIP)}\n` +
+        `⏰ <b>Thời gian gửi:</b> ${escapeHTML(submitTime)}\n` +
+        `━━━━━━━━━━━━━━━━━━━━\n` +
+        `⚡ <i>Chuyên viên gọi tư vấn đúng lịch hẹn ngay!</i>`;
 
-      // 1. Lưu dự phòng LocalStorage (xem lại qua phím F2)
-      saveLeadLocally(leadRecord);
-
-      // 2. Bắn thông báo 0.1s về Telegram
-      const tgToken = getConfig('TELEGRAM_BOT_TOKEN');
-      const tgChatId = getConfig('TELEGRAM_CHAT_ID');
-      if (tgToken && tgChatId) {
-        const tgText =
-          `🩺 <b>KHÁCH HÀNG CẦN TƯ VẤN MÁY KÉO GIÃN!</b>\n` +
-          `━━━━━━━━━━━━━━━━━━━━\n` +
-          `👤 <b>Tên khách hàng:</b> ${escapeHTML(name)}\n` +
-          `📞 <b>SĐT / Zalo:</b> ${escapeHTML(phone)}\n` +
-          `🕒 <b>Thời gian muốn tư vấn:</b> ${escapeHTML(consultTime)}\n` +
-          `🩹 <b>Vấn đề sức khỏe:</b> ${escapeHTML(issuesStr)}\n` +
-          `📦 <b>Phân khúc quan tâm:</b> ${escapeHTML(state.product)}\n` +
-          `⚙️ <b>Loại máy mong muốn:</b> ${escapeHTML(state.machineType)}\n` +
-          `🎯 <b>Tập trung kéo giãn:</b> ${escapeHTML(focusStr)}\n` +
-          `📝 <b>Ghi chú thêm:</b> ${escapeHTML(userNote || 'Không có')}\n` +
-          `🌐 <b>Địa chỉ IP:</b> ${escapeHTML(clientIP)}\n` +
-          `⏰ <b>Thời gian gửi:</b> ${escapeHTML(submitTime)}\n` +
-          `━━━━━━━━━━━━━━━━━━━━\n` +
-          `⚡ <i>Chuyên viên gọi tư vấn đúng lịch hẹn ngay!</i>`;
-
-        fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: tgChatId, text: tgText, parse_mode: 'HTML' })
-        }).catch(err => console.warn('Telegram error:', err));
-      }
-
-      // 3. Đổ dữ liệu 7 cột chuẩn về Google Sheet
-      const gsheetUrl = getConfig('GOOGLE_SHEET_WEBAPP_URL');
-      if (gsheetUrl && gsheetUrl.startsWith('http')) {
-        const params = new URLSearchParams();
-        params.append('time', submitTime);
-        params.append('name', name);
-        params.append('phone', phone);
-        params.append('address', 'Tư vấn Online');
-        params.append('product', productCombined);
-        params.append('note', noteCombined);
-        params.append('ip', clientIP);
-
-        fetch(gsheetUrl, { method: 'POST', body: params, mode: 'no-cors' })
-          .catch(err => console.warn('Google Sheet error:', err));
-      }
-
-      // 4. Bắn sự kiện Meta Pixel
       try {
-        if (typeof fbq === 'function') {
-          fbq('track', 'Lead', {
-            content_name: state.product,
-            content_category: issuesStr,
-            machine_type: state.machineType,
-            focus_areas: focusStr
-          });
-          fbq('track', 'CompleteRegistration', { status: true });
-        }
-      } catch (err) {}
+        await dispatchLeadDelivery({
+          leadRecord: {
+            time: submitTime,
+            name,
+            phone,
+            consultTime,
+            issues: issuesStr,
+            product: state.product,
+            machineType: state.machineType,
+            focusAreas: focusStr,
+            note: userNote,
+            ip: clientIP
+          },
+          tgText,
+          sheetPayload: {
+            time: submitTime,
+            name,
+            phone,
+            address: 'Tư vấn Online',
+            product: productCombined,
+            note: noteCombined,
+            ip: clientIP
+          }
+        });
 
-      // 5. Hiển thị Modal xác nhận
-      setTimeout(() => {
-        btn.disabled = false;
-        btn.innerHTML = originalText;
+        trackPixelSubmissionOnce(phone, {
+          content_name: state.product,
+          content_category: issuesStr,
+          machine_type: state.machineType,
+          focus_areas: focusStr
+        });
+
         document.getElementById('modal-cust-name').textContent = name;
         document.getElementById('modal-cust-phone').textContent = phone;
         document.getElementById('modal-summary').innerHTML = `
@@ -994,7 +1073,10 @@
         `;
         document.getElementById('success-modal').classList.remove('hidden');
         document.getElementById('consult-form').reset();
-      }, 350);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
     }
 
     function closeSuccessModal() {
@@ -1120,9 +1202,10 @@
       document.getElementById('quick-order-modal').classList.add('hidden');
     }
 
-    function handleQuickOrderSubmit(e) {
+    async function handleQuickOrderSubmit(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-submit-qo');
+      if (!btn || btn.disabled) return;
       const originalText = btn.innerHTML;
 
       const name = document.getElementById('qo-name').value.trim();
@@ -1134,65 +1217,48 @@
       btn.disabled = true;
       btn.textContent = 'Đang gửi đơn hàng...';
 
-      saveLeadLocally({
-        time: submitTime,
-        name,
-        phone,
-        issues: 'Đặt mua trực tiếp từ danh sách máy',
-        product: productText,
-        machineType: 'Đặt hàng nhanh',
-        focusAreas: address,
-        note: 'Địa chỉ: ' + address,
-        ip: clientIP
-      });
-
-      const tgToken = getConfig('TELEGRAM_BOT_TOKEN');
-      const tgChatId = getConfig('TELEGRAM_CHAT_ID');
-      if (tgToken && tgChatId) {
-        const tgText =
-          `🔔 <b>ĐƠN ĐẶT HÀNG MÁY KÉO GIÃN MỚI!</b>\n` +
-          `━━━━━━━━━━━━━━━━━━━━\n` +
-          `👤 <b>Khách hàng:</b> ${escapeHTML(name)}\n` +
-          `📞 <b>SĐT:</b> ${escapeHTML(phone)}\n` +
-          `📦 <b>Sản phẩm:</b> ${escapeHTML(productText)}\n` +
-          `🏠 <b>Địa chỉ:</b> ${escapeHTML(address)}\n` +
-          `🌐 <b>Địa chỉ IP:</b> ${escapeHTML(clientIP)}\n` +
-          `⏰ <b>Thời gian:</b> ${escapeHTML(submitTime)}\n` +
-          `━━━━━━━━━━━━━━━━━━━━\n` +
-          `⚡ <i>Gọi xác nhận đơn và hẹn lắp đặt tại nhà ngay!</i>`;
-
-        fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: tgChatId, text: tgText, parse_mode: 'HTML' })
-        }).catch(err => console.warn('Telegram error:', err));
-      }
-
-      const gsheetUrl = getConfig('GOOGLE_SHEET_WEBAPP_URL');
-      if (gsheetUrl && gsheetUrl.startsWith('http')) {
-        const params = new URLSearchParams();
-        params.append('time', submitTime);
-        params.append('name', name);
-        params.append('phone', phone);
-        params.append('address', address);
-        params.append('product', productText);
-        params.append('note', 'Đặt hàng nhanh từ popup 6 máy');
-        params.append('ip', clientIP);
-
-        fetch(gsheetUrl, { method: 'POST', body: params, mode: 'no-cors' })
-          .catch(err => console.warn('Google Sheet error:', err));
-      }
+      const tgText =
+        `🔔 <b>ĐƠN ĐẶT HÀNG MÁY KÉO GIÃN MỚI!</b>\n` +
+        `━━━━━━━━━━━━━━━━━━━━\n` +
+        `👤 <b>Khách hàng:</b> ${escapeHTML(name)}\n` +
+        `📞 <b>SĐT:</b> ${escapeHTML(phone)}\n` +
+        `📦 <b>Sản phẩm:</b> ${escapeHTML(productText)}\n` +
+        `🏠 <b>Địa chỉ:</b> ${escapeHTML(address)}\n` +
+        `🌐 <b>Địa chỉ IP:</b> ${escapeHTML(clientIP)}\n` +
+        `⏰ <b>Thời gian:</b> ${escapeHTML(submitTime)}\n` +
+        `━━━━━━━━━━━━━━━━━━━━\n` +
+        `⚡ <i>Gọi xác nhận đơn và hẹn lắp đặt tại nhà ngay!</i>`;
 
       try {
-        if (typeof fbq === 'function') {
-          fbq('track', 'CompleteRegistration', { content_name: productText, currency: 'VND', status: true });
-          fbq('track', 'Lead', { content_name: productText, currency: 'VND' });
-        }
-      } catch (err) {}
+        await dispatchLeadDelivery({
+          leadRecord: {
+            time: submitTime,
+            name,
+            phone,
+            issues: 'Đặt mua trực tiếp từ danh sách máy',
+            product: productText,
+            machineType: 'Đặt hàng nhanh',
+            focusAreas: address,
+            note: 'Địa chỉ: ' + address,
+            ip: clientIP
+          },
+          tgText,
+          sheetPayload: {
+            time: submitTime,
+            name,
+            phone,
+            address,
+            product: productText,
+            note: 'Đặt hàng nhanh từ popup 6 máy | Nguồn: tuvan.rexin.vn',
+            ip: clientIP
+          }
+        });
 
-      setTimeout(() => {
-        btn.disabled = false;
-        btn.innerHTML = originalText;
+        trackPixelSubmissionOnce(phone, {
+          content_name: productText,
+          currency: 'VND'
+        });
+
         closeQuickOrderModal();
         document.getElementById('quick-order-form').reset();
         document.getElementById('modal-cust-name').textContent = name;
@@ -1202,7 +1268,10 @@
           <div><strong>• Địa chỉ nhận:</strong> ${escapeHTML(address)}</div>
         `;
         document.getElementById('success-modal').classList.remove('hidden');
-      }, 350);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
     }
 
     function pickModelFromModal(modelName) {
