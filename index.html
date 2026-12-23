@@ -721,6 +721,94 @@
       interestedModel: ''
     };
 
+    const TRACKING_KEYS = [
+      'utm_source',
+      'utm_medium',
+      'utm_campaign',
+      'utm_term',
+      'utm_content',
+      'utm_id',
+      'adset_id',
+      'ad_id',
+      'placement',
+      'fbclid'
+    ];
+
+    function captureTrackingParams() {
+      const storageKey = 'tv_tracking_params';
+      let saved = {};
+      try {
+        saved = JSON.parse(sessionStorage.getItem(storageKey) || '{}') || {};
+      } catch (e) {
+        saved = {};
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const fromUrl = {};
+      let hasNewUtm = false;
+
+      TRACKING_KEYS.forEach((key) => {
+        const val = urlParams.get(key);
+        if (val && val.trim() !== '') {
+          fromUrl[key] = val.trim();
+          hasNewUtm = true;
+        }
+      });
+
+      if (hasNewUtm) {
+        const merged = { ...saved, ...fromUrl };
+        try {
+          sessionStorage.setItem(storageKey, JSON.stringify(merged));
+        } catch (e) {}
+        return merged;
+      }
+
+      return saved;
+    }
+
+    const trackingParams = captureTrackingParams();
+
+    function buildTrackedUrl(baseUrl) {
+      if (!baseUrl) return '';
+      try {
+        const url = new URL(baseUrl);
+        TRACKING_KEYS.forEach((key) => {
+          if (trackingParams[key] && !url.searchParams.has(key)) {
+            url.searchParams.set(key, trackingParams[key]);
+          }
+        });
+        return url.toString();
+      } catch (e) {
+        return baseUrl;
+      }
+    }
+
+    function formatTrackingNote() {
+      const parts = [];
+      if (trackingParams.utm_source) parts.push(`src=${trackingParams.utm_source}`);
+      if (trackingParams.utm_medium) parts.push(`med=${trackingParams.utm_medium}`);
+      if (trackingParams.utm_campaign) parts.push(`camp=${trackingParams.utm_campaign}`);
+      if (trackingParams.utm_term) parts.push(`adset=${trackingParams.utm_term}`);
+      if (trackingParams.utm_content) parts.push(`ad=${trackingParams.utm_content}`);
+      if (trackingParams.placement) parts.push(`place=${trackingParams.placement}`);
+      if (trackingParams.ad_id) parts.push(`ad_id=${trackingParams.ad_id}`);
+      if (trackingParams.utm_id) parts.push(`camp_id=${trackingParams.utm_id}`);
+      return parts.join(' | ');
+    }
+
+    function formatTrackingTelegram() {
+      const lines = [];
+      if (trackingParams.utm_source || trackingParams.utm_medium) {
+        lines.push(`📣 <b>Nguồn QC:</b> ${escapeHTML([trackingParams.utm_source, trackingParams.utm_medium].filter(Boolean).join(' / '))}`);
+      }
+      if (trackingParams.utm_campaign) lines.push(`🎯 <b>Chiến dịch:</b> ${escapeHTML(trackingParams.utm_campaign)}`);
+      if (trackingParams.utm_term) lines.push(`👥 <b>Nhóm QC:</b> ${escapeHTML(trackingParams.utm_term)}`);
+      if (trackingParams.utm_content) lines.push(`🎬 <b>Bài QC:</b> ${escapeHTML(trackingParams.utm_content)}`);
+      if (trackingParams.placement) lines.push(`📍 <b>Vị trí:</b> ${escapeHTML(trackingParams.placement)}`);
+      if (trackingParams.ad_id) lines.push(`🆔 <b>Ad ID:</b> ${escapeHTML(trackingParams.ad_id)}`);
+      return lines.length ? lines.join('\n') + '\n' : '';
+    }
+
     // Tự động nhận diện IP khách hàng
     let clientIP = 'Đang lấy IP...';
     (function fetchClientIP() {
@@ -895,9 +983,11 @@
       const submitTime = new Date().toLocaleString('vi-VN', { hour12: false });
 
       const productText = state.interestedModel || 'Tư vấn chọn máy kéo giãn Rowanto';
+      const utmNote = formatTrackingNote();
       const noteCombined =
         `Phân khúc giá: ${budget} | Hẹn tư vấn: ${consultTime}` +
         (userNote ? ` | Ghi chú: ${userNote}` : '') +
+        (utmNote ? ` | UTM: ${utmNote}` : '') +
         ` | Nguồn: tv.rowanto.online`;
 
       btn.disabled = true;
@@ -912,6 +1002,7 @@
         `💰 <b>Phân khúc giá mong muốn:</b> ${escapeHTML(budget)}\n` +
         `🕒 <b>Thời gian muốn tư vấn:</b> ${escapeHTML(consultTime)}\n` +
         `📝 <b>Ghi chú thêm:</b> ${escapeHTML(userNote || 'Không có')}\n` +
+        formatTrackingTelegram() +
         `🌐 <b>Địa chỉ IP:</b> ${escapeHTML(clientIP)}\n` +
         `⏰ <b>Thời gian gửi:</b> ${escapeHTML(submitTime)}\n` +
         `━━━━━━━━━━━━━━━━━━━━\n` +
@@ -930,6 +1021,7 @@
             machineType: budget,
             focusAreas: '',
             note: userNote,
+            utm: utmNote,
             ip: clientIP
           },
           tgText,
@@ -947,7 +1039,9 @@
         trackPixelSubmissionOnce(phone, {
           content_name: productText,
           content_category: budget,
-          currency: 'VND'
+          currency: 'VND',
+          ...(trackingParams.utm_campaign ? { utm_campaign: trackingParams.utm_campaign } : {}),
+          ...(trackingParams.utm_content ? { utm_content: trackingParams.utm_content } : {})
         });
 
         closeConsultModal();
@@ -1004,7 +1098,7 @@
             </div>
             <div class="grid grid-cols-2 gap-1.5">
               ${m.orderUrl
-                ? `<a href="${escapeAttr(m.orderUrl)}" target="_blank" rel="noopener"
+                ? `<a href="${escapeAttr(buildTrackedUrl(m.orderUrl))}" target="_blank" rel="noopener"
                     class="py-2 rounded-lg bg-rose-600 active:bg-rose-700 text-white font-extrabold text-[10px] whitespace-nowrap text-center transition">
                     XEM CHI TIẾT
                   </a>`
@@ -1083,6 +1177,8 @@
       btn.disabled = true;
       btn.textContent = 'Đang gửi đơn hàng...';
 
+      const utmNote = formatTrackingNote();
+
       const tgText =
         `🔔 <b>ĐƠN ĐẶT HÀNG MÁY KÉO GIÃN MỚI!</b>\n` +
         `━━━━━━━━━━━━━━━━━━━━\n` +
@@ -1090,6 +1186,7 @@
         `📞 <b>SĐT:</b> ${escapeHTML(phone)}\n` +
         `📦 <b>Sản phẩm:</b> ${escapeHTML(productText)}\n` +
         `🏠 <b>Địa chỉ:</b> ${escapeHTML(address)}\n` +
+        formatTrackingTelegram() +
         `🌐 <b>Địa chỉ IP:</b> ${escapeHTML(clientIP)}\n` +
         `⏰ <b>Thời gian:</b> ${escapeHTML(submitTime)}\n` +
         `━━━━━━━━━━━━━━━━━━━━\n` +
@@ -1106,6 +1203,7 @@
             machineType: 'Đặt hàng nhanh',
             focusAreas: address,
             note: 'Địa chỉ: ' + address,
+            utm: utmNote,
             ip: clientIP
           },
           tgText,
@@ -1115,14 +1213,16 @@
             phone,
             address,
             product: productText,
-            note: 'Đặt hàng nhanh từ popup 6 máy | Nguồn: tv.rowanto.online',
+            note: 'Đặt hàng nhanh từ popup 6 máy' + (utmNote ? ` | UTM: ${utmNote}` : '') + ' | Nguồn: tv.rowanto.online',
             ip: clientIP
           }
         });
 
         trackPixelSubmissionOnce(phone, {
           content_name: productText,
-          currency: 'VND'
+          currency: 'VND',
+          ...(trackingParams.utm_campaign ? { utm_campaign: trackingParams.utm_campaign } : {}),
+          ...(trackingParams.utm_content ? { utm_content: trackingParams.utm_content } : {})
         });
 
         closeQuickOrderModal();
@@ -1182,6 +1282,7 @@
             <strong>Vấn đề:</strong> ${escapeHTML(l.issues)} | <strong>Phân khúc:</strong> ${escapeHTML(l.product)} | <strong>Loại máy:</strong> ${escapeHTML(l.machineType || l.budget || '')} | <strong>Tập trung:</strong> ${escapeHTML(l.focusAreas || '')}${l.consultTime ? ` | <strong>Hẹn tư vấn:</strong> ${escapeHTML(l.consultTime)}` : ''}
           </div>
           ${l.note ? `<div class="text-[11px] text-slate-500">Ghi chú: ${escapeHTML(l.note)}</div>` : ''}
+          ${l.utm ? `<div class="text-[11px] text-emerald-700 font-medium">UTM: ${escapeHTML(l.utm)}</div>` : ''}
         </div>
       `).join('');
     }
@@ -1210,9 +1311,9 @@
         alert('Chưa có dữ liệu để xuất.');
         return;
       }
-      const headers = ['Thoi Gian', 'Ten Khach Hang', 'So Dien Thoai', 'Thoi Gian Muon Tu Van', 'Van De Suc Khoe', 'Phan Khuc San Pham', 'Loai May', 'Phan Tap Trung Keo Gian', 'Ghi Chu', 'IP'];
+      const headers = ['Thoi Gian', 'Ten Khach Hang', 'So Dien Thoai', 'Thoi Gian Muon Tu Van', 'Van De Suc Khoe', 'Phan Khuc San Pham', 'Loai May', 'Phan Tap Trung Keo Gian', 'Ghi Chu', 'UTM', 'IP'];
       const rows = leads.map(l => [
-        l.time, l.name, "'" + l.phone, l.consultTime || '', l.issues, l.product, l.machineType || l.budget || '', l.focusAreas || '', l.note || '', l.ip || ''
+        l.time, l.name, "'" + l.phone, l.consultTime || '', l.issues, l.product, l.machineType || l.budget || '', l.focusAreas || '', l.note || '', l.utm || '', l.ip || ''
       ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
 
       const csvContent = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
